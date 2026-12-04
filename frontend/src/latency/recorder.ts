@@ -33,13 +33,20 @@ export class LatencyRecorder {
   private session: VoiceSession;
   private open = new Map<string, FunctionTiming>();
   private turn: { start: number; functions: string[]; functionMs: number } | null = null;
+  private last = 0;
 
   constructor(model: string, private now: () => number = Date.now, label?: string) {
     this.session = { model, startedAt: new Date(now()).toISOString(), reports: [], functionCalls: [], turns: [], timeline: [] };
     if (label) this.session.label = label;
   }
 
+  /** Epoch ms of the last event, function call or audio chunk; replay harnesses wait for it to go quiet. */
+  lastActivity(): number {
+    return this.last;
+  }
+
   record(event: { type: string; [k: string]: unknown }): void {
+    this.last = this.now();
     if (event.type === "ConversationText") {
       const user = event.role === "user";
       this.session.timeline.push({ t: this.now(), kind: user ? "user" : "assistant", text: String(event.content ?? "") });
@@ -58,6 +65,7 @@ export class LatencyRecorder {
   }
 
   functionStart(id: string, name: string): void {
+    this.last = this.now();
     const f: FunctionTiming = { id, name, at: this.now() };
     this.open.set(id, f);
     this.session.functionCalls.push(f);
@@ -75,6 +83,7 @@ export class LatencyRecorder {
 
   /** Call for every agent audio chunk; the first one after a user turn closes that turn's wait. */
   audio(): void {
+    this.last = this.now();
     if (!this.turn) return;
     const { start, functions, functionMs } = this.turn;
     this.session.turns.push({ waitMs: this.now() - start, functionMs, functions });

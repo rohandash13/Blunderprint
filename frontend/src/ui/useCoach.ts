@@ -481,6 +481,8 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
       if (epoch !== sessionEpoch.current) throw new Error("The player session changed");
       const { config, label } = configFromSearch(window.location.search, import.meta.env.DEV);
       recorder.current ??= new LatencyRecorder(`${config.thinkProvider}:${config.thinkModel}`, Date.now, label);
+      // Labeled dev runs expose the recorder to scripts/replay_voice.mjs.
+      if (label) (window as unknown as { __bpRecorder?: LatencyRecorder }).__bpRecorder = recorder.current;
       const s: AgentSocket = new AgentSocket(buildSettings(config, user, { history: prior, note, silent: true }), {
         onEvent: (event) => {
           if (socket.current === s) void onEventRef.current(event, s);

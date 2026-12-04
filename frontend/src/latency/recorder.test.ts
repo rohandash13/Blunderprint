@@ -100,4 +100,15 @@ describe("LatencyRecorder", () => {
       { t: 1005, kind: "assistant", text: "Good move." },
     ]);
   });
+
+  it("tracks the last activity so a replay harness can wait for quiet", () => {
+    const c = clock();
+    const r = new LatencyRecorder("m", c.now);
+    expect(r.lastActivity()).toBe(0);
+    c.advance(10);
+    r.record({ type: "AgentThinking" });
+    c.advance(10);
+    r.audio();
+    expect(r.lastActivity()).toBe(1020);
+  });
 });
