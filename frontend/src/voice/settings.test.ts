@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_CONFIG, KEYTERMS, buildSettings, configFromSearch } from "./settings";
+import { DEFAULT_CONFIG, KEYTERMS, buildSettings, coachPrompt, configFromSearch } from "./settings";
+import { FUNCTION_DEFS } from "../coach/functions";
 
 describe("buildSettings", () => {
   const s = buildSettings(DEFAULT_CONFIG, "alice") as any;
@@ -113,5 +114,13 @@ describe("configFromSearch", () => {
     expect(configFromSearch("?think=evil:model", true).config).toEqual(DEFAULT_CONFIG);
     expect(configFromSearch("?think=open_ai:", true).config).toEqual(DEFAULT_CONFIG);
     expect(configFromSearch("", true)).toEqual({ config: DEFAULT_CONFIG, label: undefined });
+  });
+});
+
+describe("prompt size", () => {
+  // Every think call carries the prompt and the function list; a function turn makes two calls.
+  it("keeps the coach prompt under 1,100 tokens and function descriptions under 500 (about 4 characters a token)", () => {
+    expect(coachPrompt("alice").length / 4).toBeLessThan(1100);
+    expect(FUNCTION_DEFS.map((f) => f.description).join("").length / 4).toBeLessThan(500);
   });
 });
