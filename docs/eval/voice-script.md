@@ -10,6 +10,13 @@
 Some moves are deliberately wrong or illegal in the drill position. The point is that every proposed move reaches
 `play_move` or `try_move`, which the correctness gate checks; the moves don't need to be good.
 
+`expect` maps a turn number (counting only the player's lines) to the functions that satisfy it. It lists only
+requests whose function never depends on board state: a hint request must call `get_hint` and "Go back" must
+call `step_line`, whatever happened before. Turns such as "Why is that wrong?" are left out, because the right
+call depends on whether the move before it was legal. With `--script`, the gate fails a session that misses
+any listed request. That catches a model that answers in words ("there's nothing to go back from") instead of
+calling the function.
+
 ## How a run works
 
 `scripts/replay_voice.mjs` starts headless Chrome with a silent fake microphone and opens the dev app with
@@ -26,5 +33,5 @@ LLM time, function and engine time, and TTS start-up.
 ```bash
 cd frontend && BLUNDERPRINT_API=https://blunderprint-api-as12.onrender.com npx vite --port 5173 --strictPort
 node scripts/replay_voice.mjs --think open_ai:gpt-4o-mini --run gpt-4o-mini-1
-python -m blunderprint_ml.voice_latency results/voice_sessions --out results/voice_latency.json   # from ml/, PYTHONPATH=src
+python -m blunderprint_ml.voice_latency ../results/voice_sessions --out ../results/voice_latency.json \n  --script ../docs/eval/voice-script.json   # from ml/, PYTHONPATH=src
 ```

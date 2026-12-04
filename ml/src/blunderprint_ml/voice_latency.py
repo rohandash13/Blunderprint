@@ -1,6 +1,7 @@
 """Summarize exported voice-agent sessions into per-model latency percentiles.
 
 Usage: python -m blunderprint_ml.voice_latency results/voice_sessions --out results/voice_latency.json
+       [--script docs/eval/voice-script.json]  (adds the script's request expectations to the gate)
 """
 import argparse
 import json
@@ -9,7 +10,7 @@ from collections import defaultdict
 
 import numpy as np
 
-from .voice_gate import check_sessions
+from .voice_gate import check_sessions, load_expect
 
 
 def _pct(values: list[float]) -> dict:
@@ -64,13 +65,14 @@ def main(argv: list[str] | None = None) -> dict:
     ap = argparse.ArgumentParser()
     ap.add_argument("sessions_dir")
     ap.add_argument("--out", default="results/voice_latency.json")
+    ap.add_argument("--script", help="eval script; its expect map adds the request check to the gate")
     args = ap.parse_args(argv)
     names = sorted(n for n in os.listdir(args.sessions_dir) if n.endswith(".json"))
     sessions = []
     for n in names:
         with open(os.path.join(args.sessions_dir, n)) as f:
             sessions.append(json.load(f))
-    result = {"sessions": names, "models": summarize(sessions), "gate": check_sessions(sessions)}
+    result = {"sessions": names, "models": summarize(sessions), "gate": check_sessions(sessions, load_expect(args.script))}
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w") as f:
         json.dump(result, f, indent=2)

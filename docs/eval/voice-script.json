@@ -32,5 +32,65 @@
     "Was that a good move?",
     "Show me a mistake from my games.",
     "Thanks, that's all for today."
-  ]
+  ],
+  "expect": {
+    "1": [
+      "get_profile",
+      "get_report"
+    ],
+    "3": [
+      "start_drill"
+    ],
+    "4": [
+      "get_hint"
+    ],
+    "5": [
+      "play_move"
+    ],
+    "9": [
+      "get_hint"
+    ],
+    "10": [
+      "reveal_answer"
+    ],
+    "13": [
+      "step_line"
+    ],
+    "14": [
+      "try_move"
+    ],
+    "16": [
+      "reset_position"
+    ],
+    "17": [
+      "set_levels"
+    ],
+    "18": [
+      "start_drill"
+    ],
+    "20": [
+      "play_move"
+    ],
+    "22": [
+      "get_hint"
+    ],
+    "23": [
+      "reveal_answer"
+    ],
+    "24": [
+      "get_profile"
+    ],
+    "25": [
+      "start_drill"
+    ],
+    "26": [
+      "untimed_practice"
+    ],
+    "27": [
+      "play_move"
+    ],
+    "29": [
+      "show_mistake"
+    ]
+  }
 }

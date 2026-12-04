@@ -19,6 +19,13 @@ const chrome = args.chrome ?? "C:/Program Files/Google/Chrome/Application/chrome
 const port = Number(args.port ?? 9333);
 const QUIET_MS = 4000;
 const TURN_MAX_MS = 45000;
+const CALL_MAX_MS = 15000;
+const RUN_MAX_MS = 30 * 60 * 1000; // 30 turns at the 45 s cap is ~23 min; anything longer is stuck
+const deadline = setTimeout(() => {
+  console.error(`run exceeded ${RUN_MAX_MS / 60000} min; giving up`);
+  proc?.kill();
+  process.exit(2);
+}, RUN_MAX_MS);
 const script = JSON.parse(readFileSync(join(root, "docs/eval/voice-script.json"), "utf8"));
 if (args.turns) script.turns = script.turns.slice(0, Number(args.turns)); // smoke tests
 
@@ -71,10 +78,17 @@ class Page {
       }
     };
   }
-  send(method, params = {}) {
+  /** Every call times out: a page that reloads or hangs mid-call never answers, and the run must fail, not wait. */
+  send(method, params = {}, ms = CALL_MAX_MS) {
     const id = ++this.id;
     this.ws.send(JSON.stringify({ id, method, params }));
-    return new Promise((ok, fail) => this.pending.set(id, { ok, fail }));
+    return new Promise((ok, fail) => {
+      const timer = setTimeout(() => {
+        this.pending.delete(id);
+        fail(new Error(`no answer to ${method} within ${ms} ms`));
+      }, ms);
+      this.pending.set(id, { ok: (v) => (clearTimeout(timer), ok(v)), fail: (e) => (clearTimeout(timer), fail(e)) });
+    });
   }
   async eval(expression) {
     const r = await this.send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
@@ -175,6 +189,7 @@ try {
   console.log(`saved ${out}: ${session.turns.length} timed turns, ${session.functionCalls.length} function calls`);
   ws.close();
 } finally {
+  clearTimeout(deadline);
   proc.kill();
   await sleep(500);
   try {

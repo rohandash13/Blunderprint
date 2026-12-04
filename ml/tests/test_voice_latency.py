@@ -77,3 +77,17 @@ def test_timed_turns_set_the_turn_count_because_deepgram_sends_one_report_per_me
          "reports": [{"ttt_token_latency": 0.6}, {"ttt_text_latency": 1.2}, {"tts_latency": 0.06}, {"total_latency": 1.3}],
          "turns": [{"waitMs": 1300, "functionMs": 0, "functions": []}]}
     assert summarize([s])["a"]["turns"] == 1
+
+
+def test_cli_applies_the_scripts_request_expectations_to_the_gate(tmp_path):
+    d = tmp_path / "sessions"
+    d.mkdir()
+    s = _session("a", [1.0])
+    s["timeline"] = [{"t": 0, "kind": "user", "text": "give me a hint"}, {"t": 1, "kind": "assistant", "text": "Think."}]
+    (d / "s1.json").write_text(json.dumps(s))
+    script = tmp_path / "script.json"
+    script.write_text(json.dumps({"version": "v", "turns": ["give me a hint"], "expect": {"1": ["get_hint"]}}))
+    out = tmp_path / "o.json"
+    data = main([str(d), "--out", str(out), "--script", str(script)])
+    assert data["gate"]["a"]["passed"] is False
+    assert data["gate"]["a"]["missed_requests"][0]["expected"] == ["get_hint"]

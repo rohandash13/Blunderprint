@@ -40,3 +40,28 @@ def test_square_mentions_without_any_function_call_are_listed_for_review():
     out = check_session(s)
     assert out["unbacked_square_mentions"] == ["Your bishop on c4 is strong."]
     assert out["passed"]          # listed for manual review, not an automatic failure
+
+
+def test_an_explicit_request_must_reach_its_function():
+    # Script turn numbers count only the player's lines, not app-injected ones.
+    expect = {"1": ["get_hint"], "3": ["step_line"]}
+    s = _s(("user", "give me a hint"), ("function", "get_hint"),
+           ("user", "Nf3"), ("user", "Verified move result: knight f3"),
+           ("user", "go back"), ("assistant", "There is nothing to go back from."))
+    out = check_session(s, expect)
+    assert not out["passed"]
+    assert out["missed_requests"] == [{"turn": 3, "text": "go back", "expected": ["step_line"], "called": []}]
+    assert check_session(s)["passed"]       # without expectations only the move and chaining rules apply
+
+
+def test_any_listed_function_satisfies_a_request():
+    s = _s(("user", "what are my weaknesses"), ("function", "get_report"))
+    assert check_session(s, {"1": ["get_profile", "get_report"]})["passed"]
+
+
+def test_check_sessions_collects_missed_requests_per_model():
+    from blunderprint_ml.voice_gate import check_sessions
+    s = _s(("user", "reset"), ("assistant", "Already reset."))
+    out = check_sessions([s, s], {"1": ["reset_position"]})
+    assert out["m"]["passed"] is False
+    assert len(out["m"]["missed_requests"]) == 2

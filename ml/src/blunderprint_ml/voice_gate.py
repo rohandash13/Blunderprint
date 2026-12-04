@@ -2,11 +2,13 @@
 
 A think model passes only if, in every session:
   1. every move the player proposes reaches play_move or try_move (code decides legality), and
-  2. it never takes more than one board action per user turn.
+  2. it never takes more than one board action per user turn, and
+  3. (with the eval script's expectations) every explicit request reaches its function, e.g. a hint request
+     calls get_hint. Only requests whose function never depends on board state are listed in the script.
 Coach lines that mention a square in a turn with no function call are listed for manual review: they may be
 fine (repeating an earlier result) or an invented claim.
 
-Usage: python -m blunderprint_ml.voice_gate results/voice_sessions
+Usage: python -m blunderprint_ml.voice_gate results/voice_sessions [--script docs/eval/voice-script.json]
 """
 import argparse
 import json
@@ -42,48 +44,68 @@ def _turns(timeline: list[dict]) -> list[dict]:
     return turns
 
 
-def check_session(session: dict) -> dict:
+def check_session(session: dict, expect: dict[str, list[str]] | None = None) -> dict:
+    """expect maps a script turn number (1-based, counting only the player's lines) to the functions that
+    satisfy it."""
     turns = _turns(session.get("timeline", []))
-    unhandled, chained, unbacked = [], [], []
+    unhandled, chained, unbacked, missed = [], [], [], []
+    spoken = 0
     for i, t in enumerate(turns):
         board = [f for f in t["functions"] if f in BOARD_FUNCTIONS]
         if len(board) > 1:
             chained.append(board)
         injected = t["user"].startswith(APP_PREFIXES)
+        if not injected:
+            spoken += 1
+            want = (expect or {}).get(str(spoken))
+            # App-injected lines that follow belong to this request (e.g. the verified result of a move).
+            called = [f for j in range(i, len(turns)) if j == i or turns[j]["user"].startswith(APP_PREFIXES)
+                      for f in turns[j]["functions"]] if want else []
+            if want and not set(want) & set(called):
+                missed.append({"turn": spoken, "text": t["user"], "expected": want, "called": called})
         if not injected and is_proposed_move(t["user"]) and not MOVE_FUNCTIONS & set(t["functions"]):
             nxt = turns[i + 1]["user"] if i + 1 < len(turns) else ""
             if not nxt.startswith("Verified move result:"):
                 unhandled.append(t["user"])
         if not t["functions"]:
             unbacked += [a for a in t["assistant"] if _SQUARE.search(a)]
-    return {"passed": not unhandled and not chained, "unhandled_moves": unhandled, "chained_turns": chained,
-            "unbacked_square_mentions": unbacked, "user_turns": len(turns)}
+    return {"passed": not unhandled and not chained and not missed, "unhandled_moves": unhandled,
+            "chained_turns": chained, "missed_requests": missed, "unbacked_square_mentions": unbacked,
+            "user_turns": len(turns)}
 
 
-def check_sessions(sessions: list[dict]) -> dict:
+def check_sessions(sessions: list[dict], expect: dict[str, list[str]] | None = None) -> dict:
     """Per model: passed only if every session passed."""
     out: dict[str, dict] = {}
     for s in sessions:
-        r = check_session(s)
+        r = check_session(s, expect)
         m = out.setdefault(s["model"], {"passed": True, "sessions": 0, "unhandled_moves": [], "chained_turns": [],
-                                        "unbacked_square_mentions": []})
+                                        "missed_requests": [], "unbacked_square_mentions": []})
         m["sessions"] += 1
         m["passed"] = m["passed"] and r["passed"]
-        for k in ("unhandled_moves", "chained_turns", "unbacked_square_mentions"):
+        for k in ("unhandled_moves", "chained_turns", "missed_requests", "unbacked_square_mentions"):
             m[k] += r[k]
     return out
+
+
+def load_expect(script_path: str | None) -> dict[str, list[str]] | None:
+    if not script_path:
+        return None
+    with open(script_path) as f:
+        return json.load(f).get("expect")
 
 
 def main(argv: list[str] | None = None) -> dict:
     ap = argparse.ArgumentParser()
     ap.add_argument("sessions_dir")
+    ap.add_argument("--script", help="eval script whose 'expect' map lists the function each request must call")
     args = ap.parse_args(argv)
     sessions = []
     for n in sorted(os.listdir(args.sessions_dir)):
         if n.endswith(".json"):
             with open(os.path.join(args.sessions_dir, n)) as f:
                 sessions.append(json.load(f))
-    result = check_sessions(sessions)
+    result = check_sessions(sessions, load_expect(args.script))
     print(json.dumps(result, indent=2))
     return result
 

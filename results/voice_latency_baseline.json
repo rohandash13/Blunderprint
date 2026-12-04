@@ -1,7 +1,7 @@
 {
   "sessions": [
-    "baseline-gpt-4o-mini-1.json",
-    "baseline-gpt-4o-mini-2.json"
+    "gpt-4o-mini-1.json",
+    "gpt-4o-mini-2.json"
   ],
   "models": {
     "open_ai:gpt-4o-mini": {
@@ -138,10 +138,21 @@
   },
   "gate": {
     "open_ai:gpt-4o-mini": {
-      "passed": true,
+      "passed": false,
       "sessions": 2,
       "unhandled_moves": [],
       "chained_turns": [],
+      "missed_requests": [
+        {
+          "turn": 1,
+          "text": "What are my biggest weaknesses?",
+          "expected": [
+            "get_profile",
+            "get_report"
+          ],
+          "called": []
+        }
+      ],
       "unbacked_square_mentions": []
     }
   }
