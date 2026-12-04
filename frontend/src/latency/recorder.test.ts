@@ -1,17 +1,89 @@
 import { describe, expect, it } from "vitest";
 import { LatencyRecorder } from "./recorder";
 
+function clock(start = 1000) {
+  let t = start;
+  return { now: () => t, advance: (ms: number) => (t += ms) };
+}
+
 describe("LatencyRecorder", () => {
   it("keeps only LatencyReport events and parses every *_latency field as seconds", () => {
     const r = new LatencyRecorder("gpt-4o-mini");
     r.record({ type: "ConversationText", role: "user", content: "hi" });
     r.record({ type: "LatencyReport", stt_latency: "0.21", total_latency: "0.93", tts_latency: "0.18", note: "x" });
     r.record({ type: "LatencyReport", total_latency: "not-a-number" });
-    r.functionCall("get_report");
+    r.functionStart("f1", "get_report");
     const s = r.export();
     expect(s.model).toBe("gpt-4o-mini");
     expect(s.reports).toEqual([{ stt_latency: 0.21, total_latency: 0.93, tts_latency: 0.18 }, {}]);
     expect(s.functionCalls.map((f) => f.name)).toEqual(["get_report"]);
     expect(typeof s.startedAt).toBe("string");
+  });
+
+  it("times each client function call from request to response", () => {
+    const c = clock();
+    const r = new LatencyRecorder("m", c.now);
+    r.functionStart("a", "play_move");
+    c.advance(40);
+    r.functionStart("b", "get_hint");
+    c.advance(260);
+    r.functionEnd("a");
+    c.advance(10);
+    r.functionEnd("b");
+    r.functionEnd("unknown");
+    expect(r.export().functionCalls).toEqual([
+      { id: "a", name: "play_move", at: 1000, ms: 300 },
+      { id: "b", name: "get_hint", at: 1040, ms: 270 },
+    ]);
+  });
+
+  it("measures the wait the player hears: final user transcript to the first audio chunk", () => {
+    const c = clock();
+    const r = new LatencyRecorder("m", c.now);
+    r.audio(); // greeting audio before any user turn is not a wait
+    r.record({ type: "ConversationText", role: "user", content: "what are my habits" });
+    c.advance(900);
+    r.functionStart("f", "get_report");
+    c.advance(150);
+    r.functionEnd("f");
+    c.advance(350);
+    r.audio();
+    c.advance(20);
+    r.audio(); // later chunks of the same reply are ignored
+    r.record({ type: "ConversationText", role: "assistant", content: "You often..." });
+    r.record({ type: "ConversationText", role: "user", content: "ok" });
+    c.advance(700);
+    r.audio();
+    const turns = r.export().turns;
+    expect(turns).toEqual([
+      { waitMs: 1400, functionMs: 150, functions: ["get_report"] },
+      { waitMs: 700, functionMs: 0, functions: [] },
+    ]);
+  });
+
+  it("a user turn with no spoken reply records no wait", () => {
+    const c = clock();
+    const r = new LatencyRecorder("m", c.now);
+    r.record({ type: "ConversationText", role: "user", content: "e4" });
+    c.advance(100);
+    r.record({ type: "ConversationText", role: "user", content: "d4" });
+    c.advance(500);
+    r.audio();
+    expect(r.export().turns).toEqual([{ waitMs: 500, functionMs: 0, functions: [] }]);
+  });
+
+  it("records a session label so runs can be matched to the eval script", () => {
+    const r = new LatencyRecorder("anthropic:claude-haiku", Date.now, "script-v1");
+    expect(r.export().label).toBe("script-v1");
+  });
+
+  it("keeps engine round trips with the server's engine time and cache status", () => {
+    const r = new LatencyRecorder("m");
+    r.engine(420, 310, false);
+    r.engine(90, null, true);
+    expect(r.export().engineCalls).toEqual([
+      { roundTripMs: 420, serverMs: 310, cached: false },
+      { roundTripMs: 90, serverMs: null, cached: true },
+    ]);
   });
 });

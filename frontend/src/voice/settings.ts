@@ -12,6 +12,21 @@ export const DEFAULT_CONFIG: AgentConfig = {
   voice: "aura-2-thalia-en",
 };
 
+const PROVIDERS: AgentConfig["thinkProvider"][] = ["open_ai", "anthropic", "google"];
+
+/** Development-only override for latency runs: `?think=<provider>:<model>&label=<run label>`. */
+export function configFromSearch(search: string, dev: boolean): { config: AgentConfig; label?: string } {
+  const q = new URLSearchParams(search);
+  const label = dev ? q.get("label") ?? undefined : undefined;
+  const think = dev ? q.get("think") : null;
+  if (!think) return { config: DEFAULT_CONFIG, label };
+  const i = think.indexOf(":");
+  const provider = think.slice(0, i) as AgentConfig["thinkProvider"];
+  const model = think.slice(i + 1);
+  if (i < 0 || !PROVIDERS.includes(provider) || !model) return { config: DEFAULT_CONFIG, label };
+  return { config: { ...DEFAULT_CONFIG, thinkProvider: provider, thinkModel: model }, label };
+}
+
 export const KEYTERMS = [
   "knight",
   "bishop",

@@ -13,6 +13,9 @@ import org.springframework.stereotype.Service;
 public class EngineService {
     public record Analysis(String bestUci, int scoreCp, List<String> pv) {}
 
+    /** An analysis plus whether it came from eval_cache, for timing headers. */
+    public record Lookup(Analysis analysis, boolean cached) {}
+
     public interface Analyzer {
         EngineResult analyze(String fenKey, int depth) throws IOException;
     }
@@ -32,23 +35,28 @@ public class EngineService {
 
     /** @throws IllegalArgumentException for an invalid FEN; IOException if the engine fails. */
     public Analysis analyze(String fen) throws IOException {
+        return lookup(fen).analysis();
+    }
+
+    /** @throws IllegalArgumentException for an invalid FEN; IOException if the engine fails. */
+    public Lookup lookup(String fen) throws IOException {
         if (!validFen(fen)) throw new IllegalArgumentException("invalid FEN");
         String key = Fen.key(fen);
-        var cached = lookup(key);
-        if (cached != null) return cached;
+        var cached = cached(key);
+        if (cached != null) return new Lookup(cached, true);
         synchronized (this) {
-            cached = lookup(key);
-            if (cached != null) return cached;
+            cached = cached(key);
+            if (cached != null) return new Lookup(cached, true);
             EngineResult r = analyzer.analyze(key, depth);
             jdbc.update("""
                 insert into eval_cache (fen_key, engine, depth, multipv, best_uci, score_cp, pv)
                 values (?, ?, ?, 1, ?, ?, ?) on conflict do nothing""",
                 key, engineVersion, depth, r.bestUci(), r.scoreCp(), r.pv());
-            return new Analysis(r.bestUci(), r.scoreCp(), splitPv(r.pv()));
+            return new Lookup(new Analysis(r.bestUci(), r.scoreCp(), splitPv(r.pv())), false);
         }
     }
 
-    private Analysis lookup(String key) {
+    private Analysis cached(String key) {
         return jdbc.query("""
             select best_uci, score_cp, pv from eval_cache
             where fen_key = ? and engine = ? and depth = ? and multipv = 1""",

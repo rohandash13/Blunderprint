@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_CONFIG, KEYTERMS, buildSettings } from "./settings";
+import { DEFAULT_CONFIG, KEYTERMS, buildSettings, configFromSearch } from "./settings";
 
 describe("buildSettings", () => {
   const s = buildSettings(DEFAULT_CONFIG, "alice") as any;
@@ -99,5 +99,19 @@ describe("buildSettings", () => {
     ]);
     expect(resumed.agent.think.prompt).toContain("Do not greet");
     expect((buildSettings(DEFAULT_CONFIG, "alice", { silent: true }) as any).agent.greeting).toBeUndefined();
+  });
+});
+
+describe("configFromSearch", () => {
+  it("lets development builds pick the think model and label a latency run", () => {
+    const c = configFromSearch("?think=anthropic:claude-haiku-x&label=script-v1", true);
+    expect(c.config).toEqual({ ...DEFAULT_CONFIG, thinkProvider: "anthropic", thinkModel: "claude-haiku-x" });
+    expect(c.label).toBe("script-v1");
+  });
+  it("ignores overrides in production and rejects unknown providers", () => {
+    expect(configFromSearch("?think=anthropic:claude-haiku-x", false).config).toEqual(DEFAULT_CONFIG);
+    expect(configFromSearch("?think=evil:model", true).config).toEqual(DEFAULT_CONFIG);
+    expect(configFromSearch("?think=open_ai:", true).config).toEqual(DEFAULT_CONFIG);
+    expect(configFromSearch("", true)).toEqual({ config: DEFAULT_CONFIG, label: undefined });
   });
 });

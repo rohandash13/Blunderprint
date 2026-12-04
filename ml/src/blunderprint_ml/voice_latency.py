@@ -19,19 +19,41 @@ def summarize(sessions: list[dict]) -> dict:
     metrics: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
     turns: dict[str, int] = defaultdict(int)
     calls: dict[str, int] = defaultdict(int)
+    by_name: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    hits: dict[str, list[float]] = defaultdict(list)
     for s in sessions:
         model = s["model"]
-        turns[model] += len(s.get("reports", []))
+        turns[model] += max(len(s.get("reports", [])), len(s.get("turns", [])))
         calls[model] += len(s.get("functionCalls", []))
         for row in s.get("reports", []):
             for k, v in row.items():
                 if k.endswith("_latency"):
                     metrics[model][k].append(float(v))
+    # Client-side timing (recorder v2): the wait the player hears per turn, and each function's duration.
+    for s in sessions:
+        model = s["model"]
+        for t in s.get("turns", []):
+            metrics[model]["wait_ms"].append(float(t["waitMs"]))
+            key = "wait_ms_with_function" if t.get("functions") else "wait_ms_no_function"
+            metrics[model][key].append(float(t["waitMs"]))
+        for e in s.get("engineCalls", []):
+            metrics[model]["engine_round_trip_ms"].append(float(e["roundTripMs"]))
+            if e.get("serverMs") is not None:
+                metrics[model]["engine_server_ms"].append(float(e["serverMs"]))
+            hits[model].append(1.0 if e.get("cached") else 0.0)
+        for c in s.get("functionCalls", []):
+            if "ms" in c:
+                metrics[model]["function_ms"].append(float(c["ms"]))
+                by_name[model][c["name"]].append(float(c["ms"]))
     out = {}
     for model in turns:
         out[model] = {"turns": turns[model], "function_calls": calls[model]}
         for k, vals in sorted(metrics[model].items()):
             out[model][k] = _pct(vals)
+        if hits[model]:
+            out[model]["engine_cache_hit_rate"] = round(sum(hits[model]) / len(hits[model]), 4)
+        if by_name[model]:
+            out[model]["function_ms_by_name"] = {n: _pct(v) for n, v in sorted(by_name[model].items())}
     return out
 
 
