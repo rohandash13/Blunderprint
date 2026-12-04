@@ -1,0 +1,1452 @@
+{
+  "model": "open_ai:gpt-4o-mini",
+  "startedAt": "2026-12-04T08:17:07.702Z",
+  "reports": [
+    {
+      "ttt_token_latency": 0.485720806
+    },
+    {
+      "ttt_text_latency": 0.485771193
+    },
+    {
+      "tts_latency": 0.070845341
+    },
+    {
+      "total_latency": 0.556618304
+    },
+    {
+      "ttt_token_latency": 0.477578787
+    },
+    {
+      "ttt_tool_latency": 0.477634761
+    },
+    {
+      "ttt_token_latency": 0.477578787
+    },
+    {
+      "ttt_text_latency": 1.137397687
+    },
+    {
+      "tts_latency": 0.057333554
+    },
+    {
+      "total_latency": 1.194733471
+    },
+    {
+      "ttt_token_latency": 0.606121138
+    },
+    {
+      "ttt_tool_latency": 0.606188868
+    },
+    {
+      "ttt_token_latency": 0.606121138
+    },
+    {
+      "ttt_text_latency": 1.157423643
+    },
+    {
+      "tts_latency": 0.067470085
+    },
+    {
+      "total_latency": 1.224894758
+    },
+    {
+      "ttt_token_latency": 0.570707952
+    },
+    {
+      "ttt_tool_latency": 0.570773013
+    },
+    {
+      "ttt_token_latency": 0.570707952
+    },
+    {
+      "ttt_text_latency": 1.164792001
+    },
+    {
+      "tts_latency": 0.06662823
+    },
+    {
+      "total_latency": 1.231421317
+    },
+    {
+      "ttt_token_latency": 0.647174572
+    },
+    {
+      "ttt_tool_latency": 0.647220369
+    },
+    {
+      "ttt_token_latency": 0.574138802
+    },
+    {
+      "ttt_tool_latency": 0.574194853
+    },
+    {
+      "ttt_token_latency": 0.574138802
+    },
+    {
+      "ttt_text_latency": 1.138083384
+    },
+    {
+      "tts_latency": 0.054783262
+    },
+    {
+      "total_latency": 1.192868087
+    },
+    {
+      "ttt_token_latency": 0.487937696
+    },
+    {
+      "ttt_tool_latency": 0.48798841
+    },
+    {
+      "ttt_token_latency": 0.487937696
+    },
+    {
+      "ttt_text_latency": 1.150512475
+    },
+    {
+      "tts_latency": 0.069282047
+    },
+    {
+      "total_latency": 1.21979594
+    },
+    {
+      "ttt_token_latency": 0.534673254
+    },
+    {
+      "ttt_tool_latency": 0.534724435
+    },
+    {
+      "ttt_token_latency": 0.534673254
+    },
+    {
+      "ttt_text_latency": 1.102843346
+    },
+    {
+      "tts_latency": 0.069744705
+    },
+    {
+      "total_latency": 1.172589441
+    },
+    {
+      "ttt_token_latency": 0.613572104
+    },
+    {
+      "ttt_tool_latency": 0.613624426
+    },
+    {
+      "ttt_token_latency": 0.613572104
+    },
+    {
+      "ttt_text_latency": 1.303166966
+    },
+    {
+      "tts_latency": 0.055139646
+    },
+    {
+      "total_latency": 1.3583076219999999
+    },
+    {
+      "ttt_token_latency": 0.556864973
+    },
+    {
+      "ttt_tool_latency": 0.556916501
+    },
+    {
+      "ttt_token_latency": 0.556864973
+    },
+    {
+      "ttt_text_latency": 1.159717178
+    },
+    {
+      "tts_latency": 0.065029324
+    },
+    {
+      "total_latency": 1.224748259
+    },
+    {
+      "ttt_token_latency": 0.608966551
+    },
+    {
+      "ttt_tool_latency": 0.60902357
+    },
+    {
+      "ttt_token_latency": 0.608966551
+    },
+    {
+      "ttt_text_latency": 1.453298316
+    },
+    {
+      "tts_latency": 0.067256324
+    },
+    {
+      "total_latency": 1.5205560710000001
+    },
+    {
+      "ttt_token_latency": 0.626349496
+    },
+    {
+      "ttt_tool_latency": 0.626395149
+    },
+    {
+      "ttt_token_latency": 0.626349496
+    },
+    {
+      "ttt_text_latency": 1.147804
+    },
+    {
+      "tts_latency": 0.057624028
+    },
+    {
+      "total_latency": 1.205428929
+    },
+    {
+      "ttt_token_latency": 0.628792086
+    },
+    {
+      "ttt_tool_latency": 0.628839958
+    },
+    {
+      "ttt_token_latency": 0.628792086
+    },
+    {
+      "ttt_text_latency": 1.170341187
+    },
+    {
+      "tts_latency": 0.063830343
+    },
+    {
+      "total_latency": 1.234172947
+    },
+    {
+      "ttt_token_latency": 0.842962141
+    },
+    {
+      "ttt_tool_latency": 0.84301709
+    },
+    {
+      "ttt_token_latency": 0.842962141
+    },
+    {
+      "ttt_text_latency": 1.612781419
+    },
+    {
+      "tts_latency": 0.063528012
+    },
+    {
+      "total_latency": 1.6763112150000001
+    },
+    {
+      "ttt_token_latency": 0.567892821
+    },
+    {
+      "ttt_tool_latency": 0.567944895
+    },
+    {
+      "ttt_token_latency": 0.567892821
+    },
+    {
+      "ttt_text_latency": 1.190805156
+    },
+    {
+      "tts_latency": 0.061884447
+    },
+    {
+      "total_latency": 1.252690955
+    },
+    {
+      "ttt_token_latency": 0.534982511
+    },
+    {
+      "ttt_tool_latency": 0.535072803
+    },
+    {
+      "ttt_token_latency": 0.534982511
+    },
+    {
+      "ttt_text_latency": 1.115583569
+    },
+    {
+      "tts_latency": 0.065022504
+    },
+    {
+      "total_latency": 1.180608076
+    },
+    {
+      "ttt_token_latency": 0.657975906
+    },
+    {
+      "ttt_tool_latency": 0.658039073
+    },
+    {
+      "ttt_token_latency": 0.657975906
+    },
+    {
+      "ttt_text_latency": 1.238416588
+    },
+    {
+      "tts_latency": 0.059777858
+    },
+    {
+      "total_latency": 1.298195917
+    },
+    {
+      "ttt_token_latency": 1.021710282
+    },
+    {
+      "ttt_tool_latency": 1.021766796
+    },
+    {
+      "ttt_token_latency": 1.021710282
+    },
+    {
+      "ttt_text_latency": 1.5786548470000001
+    },
+    {
+      "tts_latency": 0.058131546
+    },
+    {
+      "total_latency": 1.636787988
+    },
+    {
+      "ttt_token_latency": 0.699723742
+    },
+    {
+      "ttt_text_latency": 0.69977428
+    },
+    {
+      "tts_latency": 0.065434748
+    },
+    {
+      "total_latency": 0.765211505
+    },
+    {
+      "ttt_token_latency": 0.783869669
+    },
+    {
+      "ttt_tool_latency": 0.783917599
+    },
+    {
+      "ttt_token_latency": 0.610852175
+    },
+    {
+      "ttt_tool_latency": 0.610907686
+    },
+    {
+      "ttt_token_latency": 0.610852175
+    },
+    {
+      "ttt_text_latency": 1.211929937
+    },
+    {
+      "tts_latency": 0.06168592
+    },
+    {
+      "total_latency": 1.273616812
+    },
+    {
+      "ttt_token_latency": 0.684795675
+    },
+    {
+      "ttt_tool_latency": 0.684856446
+    },
+    {
+      "ttt_token_latency": 0.684795675
+    },
+    {
+      "ttt_text_latency": 1.372807587
+    },
+    {
+      "tts_latency": 0.067104846
+    },
+    {
+      "total_latency": 1.43991398
+    },
+    {
+      "ttt_token_latency": 1.372091119
+    },
+    {
+      "ttt_tool_latency": 1.37214729
+    },
+    {
+      "ttt_token_latency": 1.372091119
+    },
+    {
+      "ttt_text_latency": 2.070152269
+    },
+    {
+      "tts_latency": 0.05608993
+    },
+    {
+      "total_latency": 2.126243337
+    },
+    {
+      "ttt_token_latency": 0.750051779
+    },
+    {
+      "ttt_tool_latency": 0.75010464
+    },
+    {
+      "ttt_token_latency": 0.750051779
+    },
+    {
+      "ttt_text_latency": 1.542687003
+    },
+    {
+      "tts_latency": 0.068154504
+    },
+    {
+      "total_latency": 1.610843283
+    },
+    {
+      "ttt_token_latency": 0.732872061
+    },
+    {
+      "ttt_tool_latency": 0.732926857
+    },
+    {
+      "ttt_token_latency": 0.732872061
+    },
+    {
+      "ttt_text_latency": 1.383776476
+    },
+    {
+      "tts_latency": 0.058740225
+    },
+    {
+      "total_latency": 1.442518163
+    },
+    {
+      "ttt_token_latency": 0.627849975
+    },
+    {
+      "ttt_tool_latency": 0.627903541
+    },
+    {
+      "ttt_token_latency": 0.627849975
+    },
+    {
+      "ttt_text_latency": 1.45045553
+    },
+    {
+      "tts_latency": 0.06822968
+    },
+    {
+      "total_latency": 1.518686435
+    },
+    {
+      "ttt_token_latency": 0.682102601
+    },
+    {
+      "ttt_tool_latency": 0.682161108
+    },
+    {
+      "ttt_token_latency": 0.662209492
+    },
+    {
+      "ttt_tool_latency": 0.662264293
+    },
+    {
+      "ttt_token_latency": 0.662209492
+    },
+    {
+      "ttt_text_latency": 1.275815485
+    },
+    {
+      "tts_latency": 0.068628126
+    },
+    {
+      "total_latency": 1.344446086
+    },
+    {
+      "ttt_token_latency": 0.896044536
+    },
+    {
+      "ttt_tool_latency": 0.896096233
+    },
+    {
+      "ttt_token_latency": 0.896044536
+    },
+    {
+      "ttt_text_latency": 1.441263496
+    },
+    {
+      "tts_latency": 0.056523706
+    },
+    {
+      "total_latency": 1.49778874
+    },
+    {
+      "ttt_token_latency": 0.504528805
+    },
+    {
+      "ttt_text_latency": 0.504577305
+    },
+    {
+      "tts_latency": 0.063687139
+    },
+    {
+      "total_latency": 0.568265884
+    }
+  ],
+  "functionCalls": [
+    {
+      "id": "call_ejZyrm8SsofRuVvKGppTGKaI",
+      "name": "get_report",
+      "at": 1796372247981,
+      "ms": 1
+    },
+    {
+      "id": "call_Bxz2LH7OI2owwG3uINdnbW9l",
+      "name": "start_drill",
+      "at": 1796372258441,
+      "ms": 1
+    },
+    {
+      "id": "call_4sIQ5agaaSFXZDK4RPfCoVi2",
+      "name": "get_hint",
+      "at": 1796372266047,
+      "ms": 0
+    },
+    {
+      "id": "call_YPM5H5UeV1hGjCectDxK6Kff",
+      "name": "play_move",
+      "at": 1796372275041,
+      "ms": 19
+    },
+    {
+      "id": "call_QOYOvk2fbjNv7Etbl9GKX4xi",
+      "name": "review_attempt",
+      "at": 1796372282647,
+      "ms": 0
+    },
+    {
+      "id": "call_WPMclxdDS7UrO509WtlX8raY",
+      "name": "next_move",
+      "at": 1796372291193,
+      "ms": 0
+    },
+    {
+      "id": "call_tPU232Uq2FqaekrE1jKpxQs0",
+      "name": "retry_position",
+      "at": 1796372299151,
+      "ms": 1
+    },
+    {
+      "id": "call_78JeYnVE2msLsOrbqRyd9A6U",
+      "name": "get_hint",
+      "at": 1796372306323,
+      "ms": 0
+    },
+    {
+      "id": "call_C4E0tUhkLObJhhnFl9pj0XKG",
+      "name": "reveal_answer",
+      "at": 1796372315025,
+      "ms": 0
+    },
+    {
+      "id": "call_RjwO7RILVD7ISj9CBG7VJN8n",
+      "name": "review_attempt",
+      "at": 1796372325850,
+      "ms": 0
+    },
+    {
+      "id": "call_jRxZF2ByBFCMUNtdtpQygZPt",
+      "name": "step_line",
+      "at": 1796372334624,
+      "ms": 0
+    },
+    {
+      "id": "call_O4ViThMKOLPDtIgjLrCuHqMq",
+      "name": "step_line",
+      "at": 1796372342793,
+      "ms": 0
+    },
+    {
+      "id": "call_KFj1gaagHLpJsyo4RP2wM8Gu",
+      "name": "try_move",
+      "at": 1796372350338,
+      "ms": 17
+    },
+    {
+      "id": "call_W2KE3MaWDuef950c2aJDBvMf",
+      "name": "next_move",
+      "at": 1796372358841,
+      "ms": 0
+    },
+    {
+      "id": "call_NPFM3kswuiCxECmh0XWC1ig5",
+      "name": "reset_position",
+      "at": 1796372366950,
+      "ms": 0
+    },
+    {
+      "id": "call_HzWwwkIVNPcoPjwotely7IN8",
+      "name": "set_levels",
+      "at": 1796372375763,
+      "ms": 0
+    },
+    {
+      "id": "call_Ze1YRjC1FcV7luzrg4R2xg64",
+      "name": "start_drill",
+      "at": 1796372385142,
+      "ms": 0
+    },
+    {
+      "id": "call_3IZTglHklo0GHMk8SJ5okMvJ",
+      "name": "play_move",
+      "at": 1796372406208,
+      "ms": 14
+    },
+    {
+      "id": "call_ohG4nK6fqSlVeI8CZJQ9w8E7",
+      "name": "review_attempt",
+      "at": 1796372414208,
+      "ms": 0
+    },
+    {
+      "id": "call_T4emTBpGnF8QDqDpc5f3ZExF",
+      "name": "get_hint",
+      "at": 1796372422674,
+      "ms": 0
+    },
+    {
+      "id": "call_mczRiPHAnDFIzz4nuZmEmnJU",
+      "name": "reveal_answer",
+      "at": 1796372431779,
+      "ms": 1
+    },
+    {
+      "id": "call_SyvlD8S0XkcHCjm3bKZRnKJp",
+      "name": "get_profile",
+      "at": 1796372440149,
+      "ms": 2
+    },
+    {
+      "id": "call_4oPXiEGvOsAMCU8LAdnj7dk6",
+      "name": "start_drill",
+      "at": 1796372449650,
+      "ms": 0
+    },
+    {
+      "id": "call_V7HOs9YbuZh3kejCqLZp0GIv",
+      "name": "untimed_practice",
+      "at": 1796372459047,
+      "ms": 0
+    },
+    {
+      "id": "call_9TA7EpbN8O3qWfytSkZ7zhYg",
+      "name": "play_move",
+      "at": 1796372468558,
+      "ms": 16
+    },
+    {
+      "id": "call_LVdkacX1P3WS38PNpXa5BUgc",
+      "name": "review_attempt",
+      "at": 1796372476195,
+      "ms": 0
+    },
+    {
+      "id": "call_bJufconLLPLP7rnbQiD17T3W",
+      "name": "show_mistake",
+      "at": 1796372485401,
+      "ms": 0
+    }
+  ],
+  "turns": [
+    {
+      "waitMs": 554,
+      "functionMs": 0,
+      "functions": []
+    },
+    {
+      "waitMs": 1195,
+      "functionMs": 1,
+      "functions": [
+        "get_report"
+      ]
+    },
+    {
+      "waitMs": 1185,
+      "functionMs": 1,
+      "functions": [
+        "start_drill"
+      ]
+    },
+    {
+      "waitMs": 1231,
+      "functionMs": 0,
+      "functions": [
+        "get_hint"
+      ]
+    },
+    {
+      "waitMs": 733,
+      "functionMs": 19,
+      "functions": [
+        "play_move"
+      ]
+    },
+    {
+      "waitMs": 1192,
+      "functionMs": 0,
+      "functions": [
+        "review_attempt"
+      ]
+    },
+    {
+      "waitMs": 1215,
+      "functionMs": 0,
+      "functions": [
+        "next_move"
+      ]
+    },
+    {
+      "waitMs": 1153,
+      "functionMs": 1,
+      "functions": [
+        "retry_position"
+      ]
+    },
+    {
+      "waitMs": 1323,
+      "functionMs": 0,
+      "functions": [
+        "get_hint"
+      ]
+    },
+    {
+      "waitMs": 1222,
+      "functionMs": 0,
+      "functions": [
+        "reveal_answer"
+      ]
+    },
+    {
+      "waitMs": 1515,
+      "functionMs": 0,
+      "functions": [
+        "review_attempt"
+      ]
+    },
+    {
+      "waitMs": 1206,
+      "functionMs": 0,
+      "functions": [
+        "step_line"
+      ]
+    },
+    {
+      "waitMs": 1233,
+      "functionMs": 0,
+      "functions": [
+        "step_line"
+      ]
+    },
+    {
+      "waitMs": 1675,
+      "functionMs": 17,
+      "functions": [
+        "try_move"
+      ]
+    },
+    {
+      "waitMs": 1244,
+      "functionMs": 0,
+      "functions": [
+        "next_move"
+      ]
+    },
+    {
+      "waitMs": 1140,
+      "functionMs": 0,
+      "functions": [
+        "reset_position"
+      ]
+    },
+    {
+      "waitMs": 1294,
+      "functionMs": 0,
+      "functions": [
+        "set_levels"
+      ]
+    },
+    {
+      "waitMs": 1589,
+      "functionMs": 0,
+      "functions": [
+        "start_drill"
+      ]
+    },
+    {
+      "waitMs": 760,
+      "functionMs": 0,
+      "functions": []
+    },
+    {
+      "waitMs": 857,
+      "functionMs": 14,
+      "functions": [
+        "play_move"
+      ]
+    },
+    {
+      "waitMs": 1275,
+      "functionMs": 0,
+      "functions": [
+        "review_attempt"
+      ]
+    },
+    {
+      "waitMs": 1437,
+      "functionMs": 0,
+      "functions": [
+        "get_hint"
+      ]
+    },
+    {
+      "waitMs": 2089,
+      "functionMs": 1,
+      "functions": [
+        "reveal_answer"
+      ]
+    },
+    {
+      "waitMs": 1567,
+      "functionMs": 2,
+      "functions": [
+        "get_profile"
+      ]
+    },
+    {
+      "waitMs": 1400,
+      "functionMs": 0,
+      "functions": [
+        "start_drill"
+      ]
+    },
+    {
+      "waitMs": 1477,
+      "functionMs": 0,
+      "functions": [
+        "untimed_practice"
+      ]
+    },
+    {
+      "waitMs": 779,
+      "functionMs": 16,
+      "functions": [
+        "play_move"
+      ]
+    },
+    {
+      "waitMs": 1331,
+      "functionMs": 0,
+      "functions": [
+        "review_attempt"
+      ]
+    },
+    {
+      "waitMs": 1525,
+      "functionMs": 0,
+      "functions": [
+        "show_mistake"
+      ]
+    },
+    {
+      "waitMs": 568,
+      "functionMs": 0,
+      "functions": []
+    }
+  ],
+  "timeline": [
+    {
+      "t": 1796372228158,
+      "kind": "assistant",
+      "text": "Hi, I'm your Blunderprint coach. We'll work on this position from your game, one move at a time. You can drag a piece, type your move, or tell me what you'd play."
+    },
+    {
+      "t": 1796372237246,
+      "kind": "user",
+      "text": "What are my biggest weaknesses?"
+    },
+    {
+      "t": 1796372237801,
+      "kind": "assistant",
+      "text": "Let's focus on this position first."
+    },
+    {
+      "t": 1796372240176,
+      "kind": "assistant",
+      "text": "After that, I can show you your biggest weaknesses."
+    },
+    {
+      "t": 1796372243365,
+      "kind": "assistant",
+      "text": "What move would you like to make here?"
+    },
+    {
+      "t": 1796372247503,
+      "kind": "user",
+      "text": "Tell me more about the first one."
+    },
+    {
+      "t": 1796372247981,
+      "kind": "function",
+      "text": "get_report"
+    },
+    {
+      "t": 1796372248699,
+      "kind": "assistant",
+      "text": "Your biggest weakness is related to **positional decisions**."
+    },
+    {
+      "t": 1796372252899,
+      "kind": "assistant",
+      "text": "This means that sometimes you miss the best quiet move that can improve your position without necessarily capturing or checking."
+    },
+    {
+      "t": 1796372257834,
+      "kind": "user",
+      "text": "Drill me."
+    },
+    {
+      "t": 1796372258441,
+      "kind": "function",
+      "text": "start_drill"
+    },
+    {
+      "t": 1796372259019,
+      "kind": "assistant",
+      "text": "Let's drill on positional decisions."
+    },
+    {
+      "t": 1796372261297,
+      "kind": "assistant",
+      "text": "Please tell me what move you'd play in this position."
+    },
+    {
+      "t": 1796372265445,
+      "kind": "user",
+      "text": "Give me a hint."
+    },
+    {
+      "t": 1796372266047,
+      "kind": "function",
+      "text": "get_hint"
+    },
+    {
+      "t": 1796372266692,
+      "kind": "assistant",
+      "text": "It seems I can't give hints right now without a move being made."
+    },
+    {
+      "t": 1796372270160,
+      "kind": "assistant",
+      "text": "What would you like to play in this position?"
+    },
+    {
+      "t": 1796372274404,
+      "kind": "user",
+      "text": "knight to f3"
+    },
+    {
+      "t": 1796372275041,
+      "kind": "function",
+      "text": "play_move"
+    },
+    {
+      "t": 1796372275138,
+      "kind": "assistant",
+      "text": "I couldn't match that phrase to one legal move on the current board. Please name the piece and destination."
+    },
+    {
+      "t": 1796372282043,
+      "kind": "user",
+      "text": "Why is that wrong?"
+    },
+    {
+      "t": 1796372282647,
+      "kind": "function",
+      "text": "review_attempt"
+    },
+    {
+      "t": 1796372283235,
+      "kind": "assistant",
+      "text": "It seems I can't provide the reason without a move being made."
+    },
+    {
+      "t": 1796372286609,
+      "kind": "assistant",
+      "text": "What would you like to try next?"
+    },
+    {
+      "t": 1796372290709,
+      "kind": "user",
+      "text": "Show me the reply."
+    },
+    {
+      "t": 1796372291193,
+      "kind": "function",
+      "text": "next_move"
+    },
+    {
+      "t": 1796372291924,
+      "kind": "assistant",
+      "text": "I can't show the reply without a move being made."
+    },
+    {
+      "t": 1796372294525,
+      "kind": "assistant",
+      "text": "Could you please suggest a new move?"
+    },
+    {
+      "t": 1796372298645,
+      "kind": "user",
+      "text": "Let me try again."
+    },
+    {
+      "t": 1796372299151,
+      "kind": "function",
+      "text": "retry_position"
+    },
+    {
+      "t": 1796372299807,
+      "kind": "assistant",
+      "text": "Feel free to suggest a move again."
+    },
+    {
+      "t": 1796372301550,
+      "kind": "assistant",
+      "text": "What would you like to play in this position?"
+    },
+    {
+      "t": 1796372305745,
+      "kind": "user",
+      "text": "Give me another hint."
+    },
+    {
+      "t": 1796372306323,
+      "kind": "function",
+      "text": "get_hint"
+    },
+    {
+      "t": 1796372307069,
+      "kind": "assistant",
+      "text": "I still can't provide a hint without a move being made."
+    },
+    {
+      "t": 1796372310350,
+      "kind": "assistant",
+      "text": "Please tell me what move you'd like to try."
+    },
+    {
+      "t": 1796372314429,
+      "kind": "user",
+      "text": "I don't know, show me the answer."
+    },
+    {
+      "t": 1796372315025,
+      "kind": "function",
+      "text": "reveal_answer"
+    },
+    {
+      "t": 1796372315652,
+      "kind": "assistant",
+      "text": "I can't show the answer without a move made."
+    },
+    {
+      "t": 1796372318053,
+      "kind": "assistant",
+      "text": "You can make a new attempt or suggest a different move."
+    },
+    {
+      "t": 1796372321141,
+      "kind": "assistant",
+      "text": "What would you like to do?"
+    },
+    {
+      "t": 1796372325245,
+      "kind": "user",
+      "text": "Why is that the best move?"
+    },
+    {
+      "t": 1796372325850,
+      "kind": "function",
+      "text": "review_attempt"
+    },
+    {
+      "t": 1796372326760,
+      "kind": "assistant",
+      "text": "I can't provide the reasoning without a move being made."
+    },
+    {
+      "t": 1796372329762,
+      "kind": "assistant",
+      "text": "What move would you like to try now?"
+    },
+    {
+      "t": 1796372333958,
+      "kind": "user",
+      "text": "Next."
+    },
+    {
+      "t": 1796372334624,
+      "kind": "function",
+      "text": "step_line"
+    },
+    {
+      "t": 1796372335164,
+      "kind": "assistant",
+      "text": "It seems I can't proceed until a move is played."
+    },
+    {
+      "t": 1796372337883,
+      "kind": "assistant",
+      "text": "Please suggest a new move you’d like to make."
+    },
+    {
+      "t": 1796372342124,
+      "kind": "user",
+      "text": "Go back."
+    },
+    {
+      "t": 1796372342793,
+      "kind": "function",
+      "text": "step_line"
+    },
+    {
+      "t": 1796372343375,
+      "kind": "assistant",
+      "text": "I can't go back without a move."
+    },
+    {
+      "t": 1796372345282,
+      "kind": "assistant",
+      "text": "Please suggest what you'd like to do next."
+    },
+    {
+      "t": 1796372349494,
+      "kind": "user",
+      "text": "What if I play queen to h5 instead?"
+    },
+    {
+      "t": 1796372350338,
+      "kind": "function",
+      "text": "try_move"
+    },
+    {
+      "t": 1796372351169,
+      "kind": "assistant",
+      "text": "It seems I'm unable to explore that move yet."
+    },
+    {
+      "t": 1796372353572,
+      "kind": "assistant",
+      "text": "Please suggest a different move, or let me know how you'd like to proceed."
+    },
+    {
+      "t": 1796372358239,
+      "kind": "user",
+      "text": "Show me the reply."
+    },
+    {
+      "t": 1796372358841,
+      "kind": "function",
+      "text": "next_move"
+    },
+    {
+      "t": 1796372359501,
+      "kind": "assistant",
+      "text": "I can't show the reply without a move being made."
+    },
+    {
+      "t": 1796372362324,
+      "kind": "assistant",
+      "text": "What move would you like to try now?"
+    },
+    {
+      "t": 1796372366444,
+      "kind": "user",
+      "text": "Reset the position."
+    },
+    {
+      "t": 1796372366950,
+      "kind": "function",
+      "text": "reset_position"
+    },
+    {
+      "t": 1796372367601,
+      "kind": "assistant",
+      "text": "I can't reset the position without a move being made."
+    },
+    {
+      "t": 1796372370424,
+      "kind": "assistant",
+      "text": "Please suggest a move or let me know what you'd like to do next."
+    },
+    {
+      "t": 1796372375109,
+      "kind": "user",
+      "text": "Make it harder."
+    },
+    {
+      "t": 1796372375763,
+      "kind": "function",
+      "text": "set_levels"
+    },
+    {
+      "t": 1796372376403,
+      "kind": "assistant",
+      "text": "I can't change the difficulty without a move being made."
+    },
+    {
+      "t": 1796372379806,
+      "kind": "assistant",
+      "text": "What would you like to do next?"
+    },
+    {
+      "t": 1796372384121,
+      "kind": "user",
+      "text": "Drill me on something positional."
+    },
+    {
+      "t": 1796372385142,
+      "kind": "function",
+      "text": "start_drill"
+    },
+    {
+      "t": 1796372385711,
+      "kind": "assistant",
+      "text": "I can't start the drill without a move being made."
+    },
+    {
+      "t": 1796372388151,
+      "kind": "assistant",
+      "text": "Please suggest a move or let me know how you'd like to proceed."
+    },
+    {
+      "t": 1796372392243,
+      "kind": "user",
+      "text": "What would a strong player think about here?"
+    },
+    {
+      "t": 1796372393004,
+      "kind": "assistant",
+      "text": "A strong player would analyze the position carefully, looking for weaknesses in their opponent's setup and considering potential threats they can create."
+    },
+    {
+      "t": 1796372401246,
+      "kind": "assistant",
+      "text": "They might also evaluate their own piece activity and how to improve it while maintaining solid defenses."
+    },
+    {
+      "t": 1796372405446,
+      "kind": "user",
+      "text": "pawn to e4"
+    },
+    {
+      "t": 1796372406208,
+      "kind": "function",
+      "text": "play_move"
+    },
+    {
+      "t": 1796372406303,
+      "kind": "assistant",
+      "text": "I couldn't match that phrase to one legal move on the current board. Please name the piece and destination."
+    },
+    {
+      "t": 1796372413553,
+      "kind": "user",
+      "text": "Why?"
+    },
+    {
+      "t": 1796372414208,
+      "kind": "function",
+      "text": "review_attempt"
+    },
+    {
+      "t": 1796372414829,
+      "kind": "assistant",
+      "text": "I can't provide the reasoning without a move being made."
+    },
+    {
+      "t": 1796372417825,
+      "kind": "assistant",
+      "text": "Please suggest a piece and its destination for your intended move."
+    },
+    {
+      "t": 1796372421993,
+      "kind": "user",
+      "text": "Give me a hint."
+    },
+    {
+      "t": 1796372422674,
+      "kind": "function",
+      "text": "get_hint"
+    },
+    {
+      "t": 1796372423430,
+      "kind": "assistant",
+      "text": "I can't provide a hint without a move being made."
+    },
+    {
+      "t": 1796372426110,
+      "kind": "assistant",
+      "text": "Please tell me what move you'd like to try."
+    },
+    {
+      "t": 1796372430445,
+      "kind": "user",
+      "text": "Show me the answer."
+    },
+    {
+      "t": 1796372431779,
+      "kind": "function",
+      "text": "reveal_answer"
+    },
+    {
+      "t": 1796372432535,
+      "kind": "assistant",
+      "text": "I can't show the answer without a move being made."
+    },
+    {
+      "t": 1796372435135,
+      "kind": "assistant",
+      "text": "Which move would you like to try next?"
+    },
+    {
+      "t": 1796372439428,
+      "kind": "user",
+      "text": "What should I work on this week?"
+    },
+    {
+      "t": 1796372440149,
+      "kind": "function",
+      "text": "get_profile"
+    },
+    {
+      "t": 1796372440996,
+      "kind": "assistant",
+      "text": "You should focus on improving your positional decisions this week, as you've made a lot of mistakes in that area, with a quiet move often being the best choice."
+    },
+    {
+      "t": 1796372448917,
+      "kind": "user",
+      "text": "Drill time trouble."
+    },
+    {
+      "t": 1796372449650,
+      "kind": "function",
+      "text": "start_drill"
+    },
+    {
+      "t": 1796372450318,
+      "kind": "assistant",
+      "text": "I can't start the time trouble drill without a move being made."
+    },
+    {
+      "t": 1796372454121,
+      "kind": "assistant",
+      "text": "What's your next move?"
+    },
+    {
+      "t": 1796372458423,
+      "kind": "user",
+      "text": "Untimed practice please."
+    },
+    {
+      "t": 1796372459047,
+      "kind": "function",
+      "text": "untimed_practice"
+    },
+    {
+      "t": 1796372459916,
+      "kind": "assistant",
+      "text": "I can't switch to untimed practice without a move being made."
+    },
+    {
+      "t": 1796372463663,
+      "kind": "assistant",
+      "text": "Please suggest a move or let me know how you'd like to proceed."
+    },
+    {
+      "t": 1796372467879,
+      "kind": "user",
+      "text": "bishop takes f7"
+    },
+    {
+      "t": 1796372468558,
+      "kind": "function",
+      "text": "play_move"
+    },
+    {
+      "t": 1796372468674,
+      "kind": "assistant",
+      "text": "I couldn't match that phrase to one legal move on the current board. Please name the piece and destination."
+    },
+    {
+      "t": 1796372475546,
+      "kind": "user",
+      "text": "Was that a good move?"
+    },
+    {
+      "t": 1796372476195,
+      "kind": "function",
+      "text": "review_attempt"
+    },
+    {
+      "t": 1796372476898,
+      "kind": "assistant",
+      "text": "I can't assess that move without a valid one being played."
+    },
+    {
+      "t": 1796372480281,
+      "kind": "assistant",
+      "text": "Please give me a piece and a destination for your intended move."
+    },
+    {
+      "t": 1796372484508,
+      "kind": "user",
+      "text": "Show me a mistake from my games."
+    },
+    {
+      "t": 1796372485401,
+      "kind": "function",
+      "text": "show_mistake"
+    },
+    {
+      "t": 1796372486033,
+      "kind": "assistant",
+      "text": "I can't show a mistake without a move being made."
+    },
+    {
+      "t": 1796372488649,
+      "kind": "assistant",
+      "text": "Please suggest a piece and destination for your intended move."
+    },
+    {
+      "t": 1796372492953,
+      "kind": "user",
+      "text": "Thanks, that's all for today."
+    },
+    {
+      "t": 1796372493521,
+      "kind": "assistant",
+      "text": "You're welcome!"
+    },
+    {
+      "t": 1796372494689,
+      "kind": "assistant",
+      "text": "If you have more questions later or want to practice again, just let me know."
+    },
+    {
+      "t": 1796372499244,
+      "kind": "assistant",
+      "text": "Have a great day!"
+    }
+  ],
+  "label": "baseline-gpt-4o-mini-2",
+  "script": "script-v1",
+  "app": "http://localhost:5173"
+}

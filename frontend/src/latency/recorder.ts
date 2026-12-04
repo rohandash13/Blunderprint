@@ -1,18 +1,59 @@
+export interface FunctionTiming {
+  id: string;
+  name: string;
+  /** Epoch ms when the agent requested the call. */
+  at: number;
+  /** Request-to-response time in ms; absent if the call never finished. */
+  ms?: number;
+}
+
+/** One user turn: the wait the player hears, from their final transcript to the first reply audio. */
+export interface TurnTiming {
+  waitMs: number;
+  /** Time spent inside client functions during the wait. */
+  functionMs: number;
+  functions: string[];
+}
+
 export interface VoiceSession {
   model: string;
+  label?: string;
   startedAt: string;
+  /** Deepgram LatencyReport rows, in seconds. */
   reports: Record<string, number>[];
-  functionCalls: { name: string; at: number }[];
+  functionCalls: FunctionTiming[];
+  turns: TurnTiming[];
+  /** Engine requests: round trip seen by the browser, server-side engine time, and cache hits. */
+  engineCalls?: { roundTripMs: number; serverMs: number | null; cached: boolean }[];
+  /** Ordered conversation and function calls, for the correctness gate (scripts/check_voice_sessions.py). */
+  timeline: { t: number; kind: "user" | "assistant" | "function"; text: string }[];
 }
 
 export class LatencyRecorder {
   private session: VoiceSession;
+  private open = new Map<string, FunctionTiming>();
+  private turn: { start: number; functions: string[]; functionMs: number } | null = null;
+  private last = 0;
 
-  constructor(model: string) {
-    this.session = { model, startedAt: new Date().toISOString(), reports: [], functionCalls: [] };
+  constructor(model: string, private now: () => number = Date.now, label?: string) {
+    this.session = { model, startedAt: new Date(now()).toISOString(), reports: [], functionCalls: [], turns: [], timeline: [] };
+    if (label) this.session.label = label;
+  }
+
+  /** Epoch ms of the last event, function call or audio chunk; replay harnesses wait for it to go quiet. */
+  lastActivity(): number {
+    return this.last;
   }
 
   record(event: { type: string; [k: string]: unknown }): void {
+    this.last = this.now();
+    if (event.type === "ConversationText") {
+      const user = event.role === "user";
+      this.session.timeline.push({ t: this.now(), kind: user ? "user" : "assistant", text: String(event.content ?? "") });
+      // A new user turn restarts the wait; one without a spoken reply records nothing.
+      if (user) this.turn = { start: this.now(), functions: [], functionMs: 0 };
+      return;
+    }
     if (event.type !== "LatencyReport") return;
     const row: Record<string, number> = {};
     for (const [k, v] of Object.entries(event)) {
@@ -23,8 +64,34 @@ export class LatencyRecorder {
     this.session.reports.push(row);
   }
 
-  functionCall(name: string): void {
-    this.session.functionCalls.push({ name, at: Date.now() });
+  functionStart(id: string, name: string): void {
+    this.last = this.now();
+    const f: FunctionTiming = { id, name, at: this.now() };
+    this.open.set(id, f);
+    this.session.functionCalls.push(f);
+    this.session.timeline.push({ t: f.at, kind: "function", text: name });
+    this.turn?.functions.push(name);
+  }
+
+  functionEnd(id: string): void {
+    const f = this.open.get(id);
+    if (!f) return;
+    this.open.delete(id);
+    f.ms = this.now() - f.at;
+    if (this.turn) this.turn.functionMs += f.ms;
+  }
+
+  /** Call for every agent audio chunk; the first one after a user turn closes that turn's wait. */
+  audio(): void {
+    this.last = this.now();
+    if (!this.turn) return;
+    const { start, functions, functionMs } = this.turn;
+    this.session.turns.push({ waitMs: this.now() - start, functionMs, functions });
+    this.turn = null;
+  }
+
+  engine(roundTripMs: number, serverMs: number | null, cached: boolean): void {
+    (this.session.engineCalls ??= []).push({ roundTripMs, serverMs, cached });
   }
 
   export(): VoiceSession {

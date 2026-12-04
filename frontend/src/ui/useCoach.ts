@@ -5,7 +5,7 @@ import { BEST, handleFunctionCall, newCoachState, openPosition, PLAYED, type Arr
 import { spokenMove } from "../chess/facts";
 import { AnimationQueue } from "../coach/animQueue";
 import { LineHistory, type StepDirection } from "../coach/lineHistory";
-import { DEFAULT_CONFIG, buildSettings } from "../voice/settings";
+import { buildSettings, configFromSearch } from "../voice/settings";
 import { AgentSocket, type AgentEvent } from "../voice/agentSocket";
 import { Mic, Player } from "../voice/audio";
 import { cleanUserLine } from "../voice/transcript";
@@ -226,11 +226,14 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
     // Any failure (backend down, network error, bad body) means "no engine answer".
     analyze: async (f) => {
       try {
+        const t0 = Date.now();
         const res = await fetch("/engine/analyze", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ fen: f }),
         });
+        const serverMs = Number(res.headers.get("X-Engine-Ms"));
+        recorder.current?.engine(Date.now() - t0, Number.isFinite(serverMs) ? serverMs : null, res.headers.get("X-Cache") === "HIT");
         if (!res.ok) return null;
         return (await res.json()) as { bestUci: string; scoreCp: number; pv: string[] };
       } catch {
@@ -378,7 +381,7 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
       case "FunctionCallRequest":
         for (const f of (e.functions as { id: string; name: string; arguments: string; client_side: boolean }[]) ?? []) {
           if (!f.client_side) continue;
-          recorder.current?.functionCall(f.name);
+          recorder.current?.functionStart(f.id, f.name);
           let args: Record<string, unknown> = {};
           try {
             args = JSON.parse(f.arguments || "{}");
@@ -413,6 +416,7 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
             if (!["get_profile", "get_report", "get_hint"].includes(f.name)) verifiedMove.current = null;
             result = await run(f.name, args, true);
           }
+          recorder.current?.functionEnd(f.id);
           if (!cancelled.current.has(f.id)) {
             const habitText = f.name === "get_report"
               ? habitSummary([...linesRef.current].reverse().find(line => line.role === "user")?.content ?? "", result)
@@ -475,13 +479,17 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
       if (!res.ok) throw new Error(body.error ?? `Coach token request failed (${res.status})`);
       if (typeof body.token !== "string" || !body.token) throw new Error("The coach token response was empty");
       if (epoch !== sessionEpoch.current) throw new Error("The player session changed");
-      recorder.current ??= new LatencyRecorder(DEFAULT_CONFIG.thinkModel);
-      const s: AgentSocket = new AgentSocket(buildSettings(DEFAULT_CONFIG, user, { history: prior, note, silent: true }), {
+      const { config, label } = configFromSearch(window.location.search, import.meta.env.DEV);
+      recorder.current ??= new LatencyRecorder(`${config.thinkProvider}:${config.thinkModel}`, Date.now, label);
+      // Labeled dev runs expose the recorder to scripts/replay_voice.mjs.
+      if (label) (window as unknown as { __bpRecorder?: LatencyRecorder }).__bpRecorder = recorder.current;
+      const s: AgentSocket = new AgentSocket(buildSettings(config, user, { history: prior, note, silent: true }), {
         onEvent: (event) => {
           if (socket.current === s) void onEventRef.current(event, s);
         },
         onAudio: (chunk) => {
           if (socket.current === s && voiceWanted.current) {
+            recorder.current?.audio();
             pacing.current.audio();
             player.current?.play(chunk);
           }
@@ -585,7 +593,7 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = `voice-session-${data.model}-${Date.now()}.json`;
+    a.download = `voice-session-${data.model.replace(/[^a-z0-9.-]+/gi, "_")}-${Date.now()}.json`;
     a.click();
     URL.revokeObjectURL(url);
   }

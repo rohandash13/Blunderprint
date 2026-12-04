@@ -33,44 +33,37 @@ const NO_ARGS = { type: "object" as const, properties: {} };
 export const FUNCTION_DEFS: FunctionDef[] = [
   {
     name: "review_attempt",
-    description:
-      "Use only when the player explicitly asks See why or why their attempt was wrong. Show the attempted move and let the app explain it. Only the first reply is queued. Wait for the player to request that reply; do not chain next_move calls or reveal the answer.",
+    description: "Show the player's wrong attempt so the app can explain it. Only when they ask why or See why.",
     parameters: NO_ARGS,
   },
   {
     name: "retry_position",
-    description:
-      "Return to the original drill after reviewing a wrong attempt so the player can try a stronger move. Keeps the answer hidden and retains the attempted line for later review; a timed drill waits for readiness again.",
+    description: "Return to the drill position after reviewing a wrong attempt, answer still hidden.",
     parameters: NO_ARGS,
   },
   {
     name: "start_clock",
-    description:
-      "Start the time-trouble decision clock when the player says ready. The board's practice timer uses a recorded game clock or a thirty-second fallback. Do not start before the player is ready.",
+    description: "Start the time-trouble clock once the player says they are ready.",
     parameters: NO_ARGS,
   },
   {
     name: "untimed_practice",
-    description:
-      "Remove time pressure from the current time-trouble drill so the player can keep practicing after time runs out, or whenever they ask to practice without a clock.",
+    description: "Remove the clock from the current time-trouble drill.",
     parameters: NO_ARGS,
   },
   {
     name: "get_profile",
-    description:
-      "Get an overview of the player when they ask about their profile, strengths, weaknesses or what to practice. Give a short overview and offer focus choices. Do not call this just because the player greets you during an active drill.",
+    description: "Overview of the player: summary, strengths, weaknesses (leaks) and topPattern.",
     parameters: NO_ARGS,
   },
   {
     name: "get_report",
-    description:
-      "Get the player's Blunderprint report: their recurring mistake patterns, each with a friendly name, description, count and average centipawn loss. Call it before going into detail on specific patterns.",
+    description: "The player's recurring mistake patterns with name, count, average loss and drillable flag.",
     parameters: NO_ARGS,
   },
   {
     name: "show_mistake",
-    description:
-      "Show one example of a mistake pattern on the board (played move in red, engine best in green) and get spoken-move facts about it. Use when the player wants to see or understand a past mistake, not to drill it.",
+    description: "Show one past mistake on the board (played move red, best green) with spoken facts. For viewing, not drilling.",
     parameters: {
       type: "object",
       properties: {
@@ -82,8 +75,7 @@ export const FUNCTION_DEFS: FunctionDef[] = [
   },
   {
     name: "start_drill",
-    description:
-      "Set up a position from one of the player's past mistakes with their move hidden, so they can find the better move. Use when they want to practice a pattern or ask for the next position. Stay on a position until they ask to move on.",
+    description: "Set up a past-mistake position with the player's move hidden so they can find a better one.",
     parameters: {
       type: "object",
       properties: { tag: { type: "string", description: "Pattern tag from get_report" } },
@@ -92,8 +84,7 @@ export const FUNCTION_DEFS: FunctionDef[] = [
   },
   {
     name: "play_move",
-    description:
-      "Validate the player's drill attempt using code. A wrong attempt returns to the original position for another try; offer review_attempt only if the player asks why. A best move stays on the board with a reply available on a separate request. The app speaks verified feedback. Never automatically continue a wrong line or reveal the answer. Attempts are unlimited.",
+    description: "Check the player's drill move in code; the app speaks the result. Pass their exact words.",
     parameters: {
       type: "object",
       properties: { move: { type: "string", description: "The move exactly as the player said it, e.g. 'knight f3' or 'Nf3'" } },
@@ -102,20 +93,17 @@ export const FUNCTION_DEFS: FunctionDef[] = [
   },
   {
     name: "get_hint",
-    description:
-      "Give the next hint (idea, then piece, then square) for the current drill. Use when the player is stuck or asks for a hint. After three hints, offer to reveal the answer.",
+    description: "Next hint for the current drill: idea, then piece, then square.",
     parameters: NO_ARGS,
   },
   {
     name: "reveal_answer",
-    description:
-      "Show the engine best move and the player's game move on the board and return them as spoken text. Use only after the hints are used up, or when the player says they do not know or asks to see the answer.",
+    description: "Show the best move and the player's game move, as spoken text.",
     parameters: NO_ARGS,
   },
   {
     name: "explain_line",
-    description:
-      "When the player explicitly asks to see the best line, show its first move only. The app speaks verified facts. Further plies require a separate next request. During an unsolved mistake review use review_attempt instead.",
+    description: "Show the first move of the best line; later moves need a separate next request.",
     parameters: {
       type: "object",
         properties: { plies: { type: "integer", description: "Maximum continuation length to prepare (default 6); only the first move is shown now" } },
@@ -123,8 +111,7 @@ export const FUNCTION_DEFS: FunctionDef[] = [
   },
   {
     name: "try_move",
-    description:
-      "Explore a what-if from the current exploration position: plays the move, returns it as facts with the first reply as next, and holds the engine's continuation for next_move. Does not count as a drill attempt.",
+    description: "Play a what-if move from the current position and return facts, with the first reply as next. Not a drill attempt.",
     parameters: {
       type: "object",
       properties: { move: { type: "string", description: "The move as the player said it" } },
@@ -133,14 +120,12 @@ export const FUNCTION_DEFS: FunctionDef[] = [
   },
   {
     name: "reset_position",
-    description:
-      "Put the board back to the drill position after exploring. Use when the player wants to start over or try the original position again.",
+    description: "Put the board back to the drill position.",
     parameters: NO_ARGS,
   },
   {
     name: "set_levels",
-    description:
-      "Change which challenge levels the report and drills use: slip (something they would usually spot at their level), tricky (worth slowing down for), deep (a stretch at their level). Use when the player asks for easier or harder positions.",
+    description: "Choose which challenge levels (slip, tricky, deep) the report and drills use.",
     parameters: {
       type: "object",
       properties: {
@@ -151,8 +136,7 @@ export const FUNCTION_DEFS: FunctionDef[] = [
   },
   {
     name: "step_line",
-    description:
-      "Step the board through the last played line. Use when the player says go back, forward, back to the start, or to the end.",
+    description: "Step through the last played line: back, forward, start or end.",
     parameters: {
       type: "object",
       properties: {
@@ -164,8 +148,7 @@ export const FUNCTION_DEFS: FunctionDef[] = [
   },
   {
     name: "next_move",
-    description:
-      "Show exactly one next move, only when the player requests next or show the reply. The app speaks its verified explanation. Wait for playback and a new user request before another move. Mistake review stops after the first reply; offer Try again and wait.",
+    description: "Show exactly one next move of the held line; the app speaks it.",
     parameters: NO_ARGS,
   },
 ];
