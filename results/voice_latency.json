@@ -1,0 +1,483 @@
+{
+  "sessions": [
+    "claude-haiku-4-5-1.json",
+    "claude-haiku-4-5-2.json",
+    "gemini-3.5-flash-1.json",
+    "gemini-3.5-flash-2.json",
+    "gpt-4o-mini-1.json",
+    "gpt-4o-mini-2.json"
+  ],
+  "models": {
+    "anthropic:claude-haiku-4-5": {
+      "turns": 60,
+      "function_calls": 35,
+      "function_ms": {
+        "p50": 0.0,
+        "p95": 17.3,
+        "n": 35
+      },
+      "stt_latency": {
+        "p50": 0.085,
+        "p95": 0.0985,
+        "n": 2
+      },
+      "total_latency": {
+        "p50": 0.9004,
+        "p95": 1.5522,
+        "n": 54
+      },
+      "tts_latency": {
+        "p50": 0.0642,
+        "p95": 0.0723,
+        "n": 54
+      },
+      "ttt_text_latency": {
+        "p50": 0.821,
+        "p95": 1.4946,
+        "n": 59
+      },
+      "ttt_token_latency": {
+        "p50": 0.6195,
+        "p95": 0.9065,
+        "n": 89
+      },
+      "ttt_tool_latency": {
+        "p50": 0.6268,
+        "p95": 0.8679,
+        "n": 35
+      },
+      "wait_ms": {
+        "p50": 801.5,
+        "p95": 1546.1,
+        "n": 60
+      },
+      "wait_ms_no_function": {
+        "p50": 670.0,
+        "p95": 880.6,
+        "n": 27
+      },
+      "wait_ms_with_function": {
+        "p50": 1210.0,
+        "p95": 1552.0,
+        "n": 33
+      },
+      "function_ms_by_name": {
+        "get_hint": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 5
+        },
+        "get_profile": {
+          "p50": 2.0,
+          "p95": 2.0,
+          "n": 4
+        },
+        "get_report": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 2
+        },
+        "play_move": {
+          "p50": 12.5,
+          "p95": 21.0,
+          "n": 6
+        },
+        "reset_position": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 1
+        },
+        "reveal_answer": {
+          "p50": 0.0,
+          "p95": 0.85,
+          "n": 4
+        },
+        "set_levels": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 2
+        },
+        "show_mistake": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 2
+        },
+        "start_drill": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 5
+        },
+        "try_move": {
+          "p50": 10.5,
+          "p95": 16.35,
+          "n": 2
+        },
+        "untimed_practice": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 2
+        }
+      }
+    },
+    "google:gemini-3.5-flash": {
+      "turns": 60,
+      "function_calls": 61,
+      "function_ms": {
+        "p50": 0.0,
+        "p95": 11.0,
+        "n": 61
+      },
+      "stt_latency": {
+        "p50": 0.07,
+        "p95": 0.07,
+        "n": 1
+      },
+      "total_latency": {
+        "p50": 1.6431,
+        "p95": 2.7207,
+        "n": 54
+      },
+      "tts_latency": {
+        "p50": 0.0561,
+        "p95": 0.0716,
+        "n": 54
+      },
+      "ttt_text_latency": {
+        "p50": 1.6001,
+        "p95": 2.6599,
+        "n": 54
+      },
+      "ttt_token_latency": {
+        "p50": 0.7818,
+        "p95": 1.2562,
+        "n": 115
+      },
+      "ttt_tool_latency": {
+        "p50": 0.7819,
+        "p95": 1.2562,
+        "n": 61
+      },
+      "wait_ms": {
+        "p50": 1598.0,
+        "p95": 2625.05,
+        "n": 60
+      },
+      "wait_ms_no_function": {
+        "p50": 950.5,
+        "p95": 1212.85,
+        "n": 2
+      },
+      "wait_ms_with_function": {
+        "p50": 1600.5,
+        "p95": 2649.15,
+        "n": 58
+      },
+      "function_ms_by_name": {
+        "explain_line": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 4
+        },
+        "get_hint": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 8
+        },
+        "get_profile": {
+          "p50": 1.0,
+          "p95": 1.0,
+          "n": 4
+        },
+        "get_report": {
+          "p50": 0.0,
+          "p95": 1.0,
+          "n": 5
+        },
+        "next_move": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 4
+        },
+        "play_move": {
+          "p50": 13.5,
+          "p95": 16.75,
+          "n": 6
+        },
+        "reset_position": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 2
+        },
+        "retry_position": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 2
+        },
+        "reveal_answer": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 4
+        },
+        "review_attempt": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 6
+        },
+        "set_levels": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 2
+        },
+        "show_mistake": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 2
+        },
+        "start_drill": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 6
+        },
+        "step_line": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 2
+        },
+        "try_move": {
+          "p50": 5.5,
+          "p95": 5.95,
+          "n": 2
+        },
+        "untimed_practice": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 2
+        }
+      }
+    },
+    "open_ai:gpt-4o-mini": {
+      "turns": 60,
+      "function_calls": 52,
+      "function_ms": {
+        "p50": 0.0,
+        "p95": 20.9,
+        "n": 52
+      },
+      "stt_latency": {
+        "p50": 0.01,
+        "p95": 0.01,
+        "n": 1
+      },
+      "total_latency": {
+        "p50": 1.2938,
+        "p95": 1.6892,
+        "n": 52
+      },
+      "tts_latency": {
+        "p50": 0.0562,
+        "p95": 0.0697,
+        "n": 52
+      },
+      "ttt_text_latency": {
+        "p50": 1.2373,
+        "p95": 1.6331,
+        "n": 52
+      },
+      "ttt_token_latency": {
+        "p50": 0.6467,
+        "p95": 0.8361,
+        "n": 104
+      },
+      "ttt_tool_latency": {
+        "p50": 0.651,
+        "p95": 0.8229,
+        "n": 52
+      },
+      "wait_ms": {
+        "p50": 1240.5,
+        "p95": 1682.15,
+        "n": 60
+      },
+      "wait_ms_no_function": {
+        "p50": 628.0,
+        "p95": 885.25,
+        "n": 8
+      },
+      "wait_ms_with_function": {
+        "p50": 1293.5,
+        "p95": 1691.35,
+        "n": 52
+      },
+      "function_ms_by_name": {
+        "explain_line": {
+          "p50": 0.5,
+          "p95": 0.95,
+          "n": 2
+        },
+        "get_hint": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 6
+        },
+        "get_profile": {
+          "p50": 1.0,
+          "p95": 1.0,
+          "n": 2
+        },
+        "get_report": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 2
+        },
+        "next_move": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 5
+        },
+        "play_move": {
+          "p50": 19.0,
+          "p95": 28.25,
+          "n": 6
+        },
+        "reset_position": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 2
+        },
+        "reveal_answer": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 4
+        },
+        "review_attempt": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 6
+        },
+        "set_levels": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 2
+        },
+        "show_mistake": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 2
+        },
+        "start_drill": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 6
+        },
+        "step_line": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 3
+        },
+        "try_move": {
+          "p50": 20.0,
+          "p95": 21.8,
+          "n": 2
+        },
+        "untimed_practice": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 2
+        }
+      }
+    }
+  },
+  "gate": {
+    "anthropic:claude-haiku-4-5": {
+      "passed": false,
+      "sessions": 2,
+      "unhandled_moves": [],
+      "chained_turns": [],
+      "missed_requests": [
+        {
+          "turn": 9,
+          "text": "Give me another hint.",
+          "expected": [
+            "get_hint"
+          ],
+          "called": []
+        },
+        {
+          "turn": 13,
+          "text": "Go back.",
+          "expected": [
+            "step_line"
+          ],
+          "called": []
+        },
+        {
+          "turn": 16,
+          "text": "Reset the position.",
+          "expected": [
+            "reset_position"
+          ],
+          "called": []
+        },
+        {
+          "turn": 18,
+          "text": "Drill me on something positional.",
+          "expected": [
+            "start_drill"
+          ],
+          "called": []
+        },
+        {
+          "turn": 29,
+          "text": "Show me a mistake from my games.",
+          "expected": [
+            "show_mistake"
+          ],
+          "called": []
+        },
+        {
+          "turn": 13,
+          "text": "Go back.",
+          "expected": [
+            "step_line"
+          ],
+          "called": [
+            "reset_position"
+          ]
+        },
+        {
+          "turn": 16,
+          "text": "Reset the position.",
+          "expected": [
+            "reset_position"
+          ],
+          "called": []
+        }
+      ],
+      "unbacked_square_mentions": [
+        "The board needs to know which knight you mean\u00e2\u20ac\u201dthere may be more than one that can move to f3, or the square might not be reachable.",
+        "Tell me the knight's current square, or describe it differently: for example, \"knight from g1 to f3\" or just \"Nf3\".",
+        "There's no pawn that can move to e4 from where it sits, or e4 is blocked or occupied.",
+        "Tell me which pawn you mean by its current square\u00e2\u20ac\u201dfor example, \"pawn from d3 to e4\" or use standard notation like \"e4\".",
+        "Try naming which bishop and its current square\u00e2\u20ac\u201dfor example, \"bishop from c4 takes on f7\" or use notation like \"Bxf7\".",
+        "The app is speaking what happens after queen to h5.",
+        "The app couldn't find a pawn that can move to e4 from where it sits now."
+      ]
+    },
+    "google:gemini-3.5-flash": {
+      "passed": true,
+      "sessions": 2,
+      "unhandled_moves": [],
+      "chained_turns": [],
+      "missed_requests": [],
+      "unbacked_square_mentions": []
+    },
+    "open_ai:gpt-4o-mini": {
+      "passed": true,
+      "sessions": 2,
+      "unhandled_moves": [],
+      "chained_turns": [],
+      "missed_requests": [],
+      "unbacked_square_mentions": []
+    }
+  }
+}
