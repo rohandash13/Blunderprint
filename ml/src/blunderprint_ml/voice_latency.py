@@ -25,7 +25,8 @@ def summarize(sessions: list[dict]) -> dict:
     hits: dict[str, list[float]] = defaultdict(list)
     for s in sessions:
         model = s["model"]
-        turns[model] += max(len(s.get("reports", [])), len(s.get("turns", [])))
+        # Client-timed turns when recorded; Deepgram sends one LatencyReport per metric, so reports overcount.
+        turns[model] += len(s["turns"]) if s.get("turns") else len(s.get("reports", []))
         calls[model] += len(s.get("functionCalls", []))
         for row in s.get("reports", []):
             for k, v in row.items():

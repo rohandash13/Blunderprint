@@ -70,3 +70,10 @@ def test_engine_calls_report_round_trip_server_time_and_cache_rate():
     assert out["engine_round_trip_ms"]["n"] == 2
     assert out["engine_server_ms"] == {"p50": 300.0, "p95": 300.0, "n": 1}
     assert out["engine_cache_hit_rate"] == 0.5
+
+
+def test_timed_turns_set_the_turn_count_because_deepgram_sends_one_report_per_metric():
+    s = {"model": "a", "startedAt": "", "functionCalls": [],
+         "reports": [{"ttt_token_latency": 0.6}, {"ttt_text_latency": 1.2}, {"tts_latency": 0.06}, {"total_latency": 1.3}],
+         "turns": [{"waitMs": 1300, "functionMs": 0, "functions": []}]}
+    assert summarize([s])["a"]["turns"] == 1

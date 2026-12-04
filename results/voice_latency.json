@@ -1,0 +1,148 @@
+{
+  "sessions": [
+    "baseline-gpt-4o-mini-1.json",
+    "baseline-gpt-4o-mini-2.json"
+  ],
+  "models": {
+    "open_ai:gpt-4o-mini": {
+      "turns": 60,
+      "function_calls": 54,
+      "function_ms": {
+        "p50": 0.0,
+        "p95": 18.35,
+        "n": 54
+      },
+      "stt_latency": {
+        "p50": 0.02,
+        "p95": 0.02,
+        "n": 1
+      },
+      "total_latency": {
+        "p50": 1.2664,
+        "p95": 1.6923,
+        "n": 53
+      },
+      "tts_latency": {
+        "p50": 0.0638,
+        "p95": 0.0712,
+        "n": 53
+      },
+      "ttt_text_latency": {
+        "p50": 1.2046,
+        "p95": 1.628,
+        "n": 53
+      },
+      "ttt_token_latency": {
+        "p50": 0.609,
+        "p95": 0.8914,
+        "n": 107
+      },
+      "ttt_tool_latency": {
+        "p50": 0.61,
+        "p95": 0.886,
+        "n": 54
+      },
+      "wait_ms": {
+        "p50": 1228.0,
+        "p95": 1676.95,
+        "n": 60
+      },
+      "wait_ms_no_function": {
+        "p50": 628.0,
+        "p95": 749.0,
+        "n": 6
+      },
+      "wait_ms_with_function": {
+        "p50": 1245.5,
+        "p95": 1688.65,
+        "n": 54
+      },
+      "function_ms_by_name": {
+        "get_hint": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 6
+        },
+        "get_profile": {
+          "p50": 1.5,
+          "p95": 1.95,
+          "n": 2
+        },
+        "get_report": {
+          "p50": 0.5,
+          "p95": 0.95,
+          "n": 2
+        },
+        "next_move": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 5
+        },
+        "play_move": {
+          "p50": 17.0,
+          "p95": 23.5,
+          "n": 6
+        },
+        "reset_position": {
+          "p50": 0.0,
+          "p95": 0.9,
+          "n": 3
+        },
+        "retry_position": {
+          "p50": 1.0,
+          "p95": 1.0,
+          "n": 1
+        },
+        "reveal_answer": {
+          "p50": 0.0,
+          "p95": 0.85,
+          "n": 4
+        },
+        "review_attempt": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 8
+        },
+        "set_levels": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 2
+        },
+        "show_mistake": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 2
+        },
+        "start_drill": {
+          "p50": 0.0,
+          "p95": 0.75,
+          "n": 6
+        },
+        "step_line": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 3
+        },
+        "try_move": {
+          "p50": 21.0,
+          "p95": 24.6,
+          "n": 2
+        },
+        "untimed_practice": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "n": 2
+        }
+      }
+    }
+  },
+  "gate": {
+    "open_ai:gpt-4o-mini": {
+      "passed": true,
+      "sessions": 2,
+      "unhandled_moves": [],
+      "chained_turns": [],
+      "unbacked_square_mentions": []
+    }
+  }
+}
