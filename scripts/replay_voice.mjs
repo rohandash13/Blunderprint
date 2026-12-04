@@ -1,5 +1,6 @@
 // Replays docs/eval/voice-script.json against the dev app in headless Chrome and saves the latency session.
 // Usage: node scripts/replay_voice.mjs --think open_ai:gpt-4o-mini --run gpt-4o-mini-1 [--app http://localhost:5173]
+//        [--turns N] (first N turns only) [--out DIR] (default results/voice_sessions)
 // Needs: the Vite dev server running (see docs/eval/voice-script.md) and Chrome installed. Node 22+ (global WebSocket).
 import { spawn } from "node:child_process";
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -19,6 +20,7 @@ const port = Number(args.port ?? 9333);
 const QUIET_MS = 4000;
 const TURN_MAX_MS = 45000;
 const script = JSON.parse(readFileSync(join(root, "docs/eval/voice-script.json"), "utf8"));
+if (args.turns) script.turns = script.turns.slice(0, Number(args.turns)); // smoke tests
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -128,7 +130,10 @@ try {
   await page.until(`!![...document.querySelectorAll("button")].find(b => b.textContent.trim() === "Start voice")`, "drill");
   await page.click("Start voice");
   await page.until(`!!window.__bpRecorder`, "voice session", 30000);
-  await page.until(`!!document.querySelector("#coach-message")`, "conversation box", 30000);
+  // Spoken turns always reach the coach, so typed turns go through its question box: the conversation drawer
+  // outside drills, or the drill composer switched to "Ask coach a question".
+  const BOX = `(document.querySelector("#coach-message") || document.querySelector("#move-input"))`;
+  await page.until(`!!${BOX}`, "message box", 30000);
 
   const quiet = async () => {
     const end = Date.now() + TURN_MAX_MS;
@@ -139,16 +144,20 @@ try {
     }
     return false;
   };
-  await quiet(); // the coach's introduction
+  // The coach introduces itself on Start voice; wait for it to start and finish before the first turn.
+  await page.until(`window.__bpRecorder.lastActivity() > 0`, "coach introduction", 30000);
+  await quiet();
 
   for (const [i, text] of script.turns.entries()) {
     const sent = await page.eval(`(() => {
-      const el = document.querySelector("#coach-message");
+      const ask = [...document.querySelectorAll("button")].find(b => b.textContent.trim() === "Ask coach a question");
+      const el = ${BOX};
       if (!el) return false;
+      if (el.id === "move-input" && el.placeholder !== "Ask your coach a question" && ask) ask.click();
       const setter = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), "value").set;
       setter.call(el, ${JSON.stringify(text)});
       el.dispatchEvent(new Event("input", { bubbles: true }));
-      el.form.requestSubmit();
+      setTimeout(() => el.form.requestSubmit(), 0);
       return true; })()`);
     if (!sent) throw new Error(`conversation box missing at turn ${i + 1}`);
     await sleep(500);
@@ -159,7 +168,7 @@ try {
   const session = await page.eval(`window.__bpRecorder.export()`);
   session.script = script.version;
   session.app = app;
-  const outDir = join(root, "results/voice_sessions");
+  const outDir = args.out ? resolve(args.out) : join(root, "results/voice_sessions");
   mkdirSync(outDir, { recursive: true });
   const out = join(outDir, `${run}.json`);
   writeFileSync(out, JSON.stringify(session, null, 2));
