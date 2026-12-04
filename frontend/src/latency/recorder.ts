@@ -25,6 +25,8 @@ export interface VoiceSession {
   turns: TurnTiming[];
   /** Engine requests: round trip seen by the browser, server-side engine time, and cache hits. */
   engineCalls?: { roundTripMs: number; serverMs: number | null; cached: boolean }[];
+  /** Ordered conversation and function calls, for the correctness gate (scripts/check_voice_sessions.py). */
+  timeline: { t: number; kind: "user" | "assistant" | "function"; text: string }[];
 }
 
 export class LatencyRecorder {
@@ -33,14 +35,16 @@ export class LatencyRecorder {
   private turn: { start: number; functions: string[]; functionMs: number } | null = null;
 
   constructor(model: string, private now: () => number = Date.now, label?: string) {
-    this.session = { model, startedAt: new Date(now()).toISOString(), reports: [], functionCalls: [], turns: [] };
+    this.session = { model, startedAt: new Date(now()).toISOString(), reports: [], functionCalls: [], turns: [], timeline: [] };
     if (label) this.session.label = label;
   }
 
   record(event: { type: string; [k: string]: unknown }): void {
-    if (event.type === "ConversationText" && event.role === "user") {
+    if (event.type === "ConversationText") {
+      const user = event.role === "user";
+      this.session.timeline.push({ t: this.now(), kind: user ? "user" : "assistant", text: String(event.content ?? "") });
       // A new user turn restarts the wait; one without a spoken reply records nothing.
-      this.turn = { start: this.now(), functions: [], functionMs: 0 };
+      if (user) this.turn = { start: this.now(), functions: [], functionMs: 0 };
       return;
     }
     if (event.type !== "LatencyReport") return;
@@ -57,6 +61,7 @@ export class LatencyRecorder {
     const f: FunctionTiming = { id, name, at: this.now() };
     this.open.set(id, f);
     this.session.functionCalls.push(f);
+    this.session.timeline.push({ t: f.at, kind: "function", text: name });
     this.turn?.functions.push(name);
   }
 

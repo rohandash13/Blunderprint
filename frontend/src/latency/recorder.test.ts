@@ -86,4 +86,18 @@ describe("LatencyRecorder", () => {
       { roundTripMs: 90, serverMs: null, cached: true },
     ]);
   });
+
+  it("keeps an ordered timeline of user lines, coach lines and function calls for the correctness gate", () => {
+    const c = clock();
+    const r = new LatencyRecorder("m", c.now);
+    r.record({ type: "ConversationText", role: "user", content: "knight to f3" });
+    c.advance(5);
+    r.functionStart("a", "play_move");
+    r.record({ type: "ConversationText", role: "assistant", content: "Good move." });
+    expect(r.export().timeline).toEqual([
+      { t: 1000, kind: "user", text: "knight to f3" },
+      { t: 1005, kind: "function", text: "play_move" },
+      { t: 1005, kind: "assistant", text: "Good move." },
+    ]);
+  });
 });

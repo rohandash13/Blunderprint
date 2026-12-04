@@ -34,6 +34,7 @@ def test_cli_reads_a_directory_and_writes_json(tmp_path):
     data = json.loads(out.read_text())
     assert data["models"]["a"]["total_latency"]["p50"] == 2.0
     assert data["sessions"] == ["s1.json"]
+    assert data["gate"]["a"]["passed"] is True
 
 
 def _timed(model, turns, calls):

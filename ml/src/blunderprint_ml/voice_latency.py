@@ -9,6 +9,8 @@ from collections import defaultdict
 
 import numpy as np
 
+from .voice_gate import check_sessions
+
 
 def _pct(values: list[float]) -> dict:
     a = np.asarray(values, dtype=float)
@@ -67,7 +69,7 @@ def main(argv: list[str] | None = None) -> dict:
     for n in names:
         with open(os.path.join(args.sessions_dir, n)) as f:
             sessions.append(json.load(f))
-    result = {"sessions": names, "models": summarize(sessions)}
+    result = {"sessions": names, "models": summarize(sessions), "gate": check_sessions(sessions)}
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w") as f:
         json.dump(result, f, indent=2)
