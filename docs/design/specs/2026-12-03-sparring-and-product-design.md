@@ -122,6 +122,19 @@ before the runs; the user approved about 3 models × 2 sessions.
 **Done when:** `results/voice_latency.json` exists, the README states before/after p50 and p95 for the chosen model,
 and the default model in `settings.ts` matches the result.
 
+### 1.4 Outcome (PR #14)
+
+- **Model:** gpt-4o-mini stays (median wait 1.24 s, p95 1.68 s, gate passed). claude-haiku-4-5 was faster (0.80 s)
+  but answered explicit requests without calling their functions; gemini-3.5-flash passed but was slower (1.60 s).
+- **Prompt:** deduplicating it (about 1,530 → 990 tokens) did not change speed. The prompt split and per-mode
+  functions from 1.2 move to phase 2, where the modes exist (section 2.9).
+- **Filler:** dropped; client functions take about 0 ms, so nothing is slow enough to need it.
+- **Where the time goes:** a function turn costs two model passes, about 0.65 s to choose the function and about
+  0.6 s for the reply. Moves checked in code before the model take 0.8 s; app-narrated functions still take
+  1.2–1.5 s. That gap is the main target for phase 2.
+- **Gate addition:** the eval script's `expect` map lists requests whose function never depends on board state, and
+  the gate fails a session that answers one without its function.
+
 ---
 
 ## 2. Sparring
@@ -253,6 +266,23 @@ the LLM for chess content.
   Rf6 → Qh4# example yields consequence `mate_against` and an explanation that mentions mate.
 
 ---
+
+### 2.9 Latency in sparring
+
+Phase 1 showed the wait is the number of model passes, not prompt length. Sparring keeps the wait down with:
+- **The second-pass probe:** check whether app-narrated results still wait for a silent second model pass, and if
+  so change how narrated calls respond (plan S0).
+- **Moves skip the slow path:** a spoken phrase that parses to exactly one legal move starts its engine request at
+  once, in parallel with the model's decision. A stronger version that plays the move straight from the transcript
+  ships only if it never double-plays or double-speaks (plan S5a).
+- **Per-mode prompt and functions:** each mode sends only its own rules and functions through `UpdateThink`, so
+  the list stays small as it grows from 17 to 21 (plan S5b).
+- **Measured the same way:** eval script v2 adds sparring turns and expectations, and every change must keep the
+  gate passing (plan S10).
+
+Fine-tuning a custom think model is out of scope for now. It would not remove the second model pass, and
+gpt-4o-mini already passes the gate. If more functions later make only slow models reliable, the passing sessions
+become training data for a smaller model, scored by the same harness.
 
 ## 3. Front door and faster first analysis
 
@@ -395,6 +425,9 @@ Every number added to the README comes from a script in the repo and a file in `
   phase 2.
 - **Prompt splitting can break existing behaviors.** The full frontend suite (226 tests) and the existing
   conversation reviews in `docs/design/reviews/` are re-run after the split.
+- **Answering moves from the transcript can double up.** If the app plays a spoken move and the model also calls
+  `try_move`, the move could be played or narrated twice. The later call reuses the first result, and the strong
+  version ships only if the eval sessions show no double plays.
 - **Login adds a security surface.** It is limited to identity only, and the Lichess token is never stored.
 
 ## 8. Out of scope: in-game extension
