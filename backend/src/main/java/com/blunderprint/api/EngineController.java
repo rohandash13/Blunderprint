@@ -18,8 +18,13 @@ public class EngineController {
 
     @PostMapping("/engine/analyze")
     public ResponseEntity<?> analyze(@RequestBody AnalyzeRequest req) {
+        long t0 = System.nanoTime();
         try {
-            return ResponseEntity.ok(engine.analyze(req.fen()));
+            var r = engine.lookup(req.fen());
+            return ResponseEntity.ok()
+                .header("X-Engine-Ms", Long.toString((System.nanoTime() - t0) / 1_000_000))
+                .header("X-Cache", r.cached() ? "HIT" : "MISS")
+                .body(r.analysis());
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(Map.of("error", "invalid FEN"));
         } catch (IOException e) {
