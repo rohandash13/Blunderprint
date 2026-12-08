@@ -65,9 +65,40 @@
 **Done:** `results/voice_latency.json` shows baseline and per-model results, the gate passes for the chosen model,
 the README is updated, and all suites are green.
 
+**Outcome (merged in PR #14, 2026-12-06).** Where the work differed from the plan above:
+- **L2:** turns are sent as text through the coach's question box, not recorded clips, so speech-to-text is outside
+  the comparison. STT accuracy gets its own check in S11.
+- **L5:** the single prompt was deduplicated (about 1,530 → 990 tokens; function descriptions 900 → 330) instead of
+  split by mode. The split and per-mode functions move to phase 2 (S5b), where the modes exist. The cut did not
+  change speed (median wait 1.23 s → 1.24 s for gpt-4o-mini).
+- **L6:** dropped. Client functions take about 0 ms, so a filler for slow functions would never fire.
+- **L7:** the gate lives in `ml/src/blunderprint_ml/voice_gate.py`. It also fails a session that answers an
+  explicit request without its function (the script's `expect` map).
+- **L8:** gpt-4o-mini kept: median 1.24 s, p95 1.68 s, gate passed. claude-haiku-4-5 was faster (0.80 s) but failed
+  the gate; gemini-3.5-flash passed but was slower (1.60 s).
+- **Finding that drives phase 2:** a function turn costs two model passes (choose the function ~0.65 s, then the
+  reply ~0.6 s). Moves checked in code before the model (board moves) take 0.8 s, while app-narrated functions such
+  as `step_line` or `reveal_answer` still take 1.2–1.5 s even though the model is told to stay silent.
+
 ---
 
 ## Phase 2: Sparring (`feat/sparring`)
+
+Phase 2 also carries the latency work phase 1 pointed to (S0, S5a, S5b, S10). Each of those changes is measured on
+the eval script before and after, with the gate passing, and is kept only if it lowers the wait.
+
+**S0. Second-pass probe (first, before S5).**
+- Hypothesis: for app-narrated functions, Deepgram still runs a second think pass, and the app's injected speech
+  plays only after it. That would explain 1.2–1.5 s on narrated turns against 0.8 s for board moves.
+- Record `AgentThinking`, `AgentStartedSpeaking`, `AgentAudioDone` and `InjectionRefused` timestamps in the recorder,
+  then compare narrated and non-narrated function turns in two gpt-4o-mini sessions.
+- If the hypothesis holds, try these, one at a time, and keep the one that lowers the wait without failing the gate:
+  1. inject the narration before sending `FunctionCallResponse`;
+  2. answer narrated calls with a minimal result (`{ok: true, appNarrated: true}`) so the second pass has nothing
+     to say.
+- If it doesn't hold, record what the time is spent on and drop this task.
+- Tests: recorder tests for the new events; `useCoach` test for the chosen response order.
+- Output: a labelled section in `results/voice_latency.json` and a short note in `docs/eval/voice-script.md`.
 
 **S1. Mate reporting.**
 - `UciParser` exposes `mateIn`, and `StockfishAnalyzer` supports multi-PV with movetime.
@@ -94,6 +125,25 @@ the README is updated, and all suites are green.
   `FUNCTION_DEFS`.
 - Tests: in `functions.test.ts`, the Rf6 → Qh4# case gives `mate_against`; undo and branch; try_move refused in drill.
 
+**S5a. Moves skip the slow path.**
+- Typed and dragged moves already reach code before the model (0.8 s). Spoken moves go to the agent first.
+- On a final user transcript that parses to exactly one legal move (the existing move parser), start the spar
+  request at once, in parallel with the model choosing `try_move`/`play_move`, so the engine result is ready when the
+  call arrives. Ambiguous or unparsed phrases are unchanged.
+- Measure a stronger version behind the gate: play the move and narrate from the transcript, and answer the model's
+  later call as already handled. Keep it only if it never double-speaks or double-plays in the eval sessions.
+- Drill rules are unchanged: no spoilers, attempts still go through `play_move`.
+- Tests: a parsed transcript starts one spar request; the later call reuses it; an ambiguous phrase starts none; a
+  drill transcript never reveals the answer.
+
+**S5b. Prompt and functions per mode.**
+- `settings.ts` gets `coreRules()` plus `modeRules(mode)`, and `functionsFor(mode)`: drill, explore and free each
+  get only the functions they can use. This keeps the list small as phase 2 grows it from 17 to 21.
+- On a mode change, `useCoach.ts` sends one `UpdateThink` (it replaces provider, prompt and functions), only when no
+  turn is in flight.
+- Tests: each mode's function list; every function the eval script expects in a mode exists in that mode's list;
+  `UpdateThink` is never sent mid-turn; the existing pinned prompt phrases still pass.
+
 **S6. Sparring prompt block.**
 - `modeRules("explore" | "free")`: one proposed move, one reply, then wait; use `explanation`; at most one follow-up
   question.
@@ -115,8 +165,22 @@ the README is updated, and all suites are green.
 - `scripts/bench_spar.py` writes `results/spar_latency.json`.
 - `scripts/stress_backend_memory.py` with spar traffic must stay under Render limits.
 
-**Done:** the scripted harness and a live voice run handle the spec's Rf6 example end to end, the README feature
-section is updated, and all suites are green.
+**S10. Eval script v2 and comparison.**
+- Add sparring turns to `docs/eval/voice-script.json` (version `script-v2`): what-ifs, "take that back", loading a
+  position, "what should I have played?". Add `expect` entries for each request whose function never depends on
+  state (`undo_move`, `load_position`, `best_move`, `try_move`).
+- Show the cost first, then run gpt-4o-mini × 2 after S0, S5a and S5b. Re-run claude-haiku-4-5 × 2 only if the
+  per-mode function lists might fix its missed calls.
+- Update the README latency row from `results/voice_latency.json`.
+
+**S11. Speech-to-text on spoken moves (optional, cost shown first).**
+- About 40 recorded move phrases ("knight to f3", "e4", "rook takes e5", "castle kingside") run through nova-3 with
+  and without the app's keyterms.
+- Metric: the share of phrases that parse to the intended legal move.
+- `scripts/stt_moves.py` → `results/stt_moves.json`, plus a README row.
+
+**Done:** the scripted harness and a live voice run handle the spec's Rf6 example end to end, the gate passes on
+`script-v2`, the README feature section and latency row are updated, and all suites are green.
 
 ---
 
@@ -201,7 +265,8 @@ progress. Tests: auth state hook and components.
 
 Phases run in order: 1 → 2 → 3 → 4 → 5.
 
-Within phase 2, S1–S2 (backend) and S3–S4 (frontend logic) are independent and can run in parallel sessions. S5 and
-later need both.
+Within phase 2, S0 runs first: its result decides how narrated functions respond, which S5 builds on. S1–S2
+(backend) and S3–S4 (frontend logic) are independent and can run in parallel sessions. S5 and later need both. S11
+is independent of everything else.
 
 Within phase 3, F1 and F2 are independent.
