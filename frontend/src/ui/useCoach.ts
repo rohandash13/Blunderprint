@@ -10,6 +10,7 @@ import { AgentSocket, type AgentEvent } from "../voice/agentSocket";
 import { Mic, Player } from "../voice/audio";
 import { cleanUserLine } from "../voice/transcript";
 import { LatencyRecorder } from "../latency/recorder";
+import { evalBoard, type EvalBoard } from "../latency/evalBoard";
 import type { Profile } from "../profile/types";
 import type { Example, Level, Report } from "../types";
 import { describeResult } from "./coachText";
@@ -418,7 +419,7 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
             if (!["get_profile", "get_report", "get_hint"].includes(f.name)) verifiedMove.current = null;
             result = await run(f.name, args, true);
           }
-          recorder.current?.functionEnd(f.id);
+          recorder.current?.functionEnd(f.id, result);
           if (!cancelled.current.has(f.id)) {
             const habitText = f.name === "get_report"
               ? habitSummary([...linesRef.current].reverse().find(line => line.role === "user")?.content ?? "", result)
@@ -485,7 +486,11 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
       const { config, label } = configFromSearch(window.location.search, import.meta.env.DEV);
       recorder.current ??= new LatencyRecorder(`${config.thinkProvider}:${config.thinkModel}`, Date.now, label);
       // Labeled dev runs expose the recorder to scripts/replay_voice.mjs.
-      if (label) (window as unknown as { __bpRecorder?: LatencyRecorder }).__bpRecorder = recorder.current;
+      if (label) {
+        const w = window as unknown as { __bpRecorder?: LatencyRecorder; __bpBoard?: () => EvalBoard };
+        w.__bpRecorder = recorder.current;
+        w.__bpBoard = () => evalBoard(visibleFen.current, coach.current.drill);
+      }
       const s: AgentSocket = new AgentSocket(buildSettings(config, user, { history: prior, note, silent: true }), {
         onEvent: (event) => {
           if (socket.current === s) void onEventRef.current(event, s);

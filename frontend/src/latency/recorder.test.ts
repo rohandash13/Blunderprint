@@ -153,4 +153,19 @@ describe("LatencyRecorder", () => {
     r.audio();
     expect(r.export().events?.map((e) => e.t)).toEqual([1000, 1599]);
   });
+
+  it("records how each function call ended: ok, refused by the pacing guard, illegal, or error", () => {
+    const r = new LatencyRecorder("m");
+    for (const [id, result] of [
+      ["a", { verdict: "best" }],
+      ["b", { waitingForPlayer: true, error: "No move was played." }],
+      ["c", { verdict: "illegal", reason: "x" }],
+      ["d", { error: "no drill in progress" }],
+      ["e", null],
+    ] as const) {
+      r.functionStart(id, "f");
+      r.functionEnd(id, result);
+    }
+    expect(r.export().functionCalls.map((f) => f.outcome)).toEqual(["ok", "refused", "illegal", "error", "ok"]);
+  });
 });

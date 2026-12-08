@@ -5,6 +5,16 @@ export interface FunctionTiming {
   at: number;
   /** Request-to-response time in ms; absent if the call never finished. */
   ms?: number;
+  /** How the call ended: refused means the pacing guard blocked it (waitingForPlayer). */
+  outcome?: "ok" | "refused" | "illegal" | "error";
+}
+
+function outcomeOf(result: unknown): FunctionTiming["outcome"] {
+  if (!result || typeof result !== "object") return "ok";
+  if ("waitingForPlayer" in result) return "refused";
+  if ((result as { verdict?: unknown }).verdict === "illegal") return "illegal";
+  if ("error" in result) return "error";
+  return "ok";
 }
 
 /** One user turn: the wait the player hears, from their final transcript to the first reply audio. */
@@ -88,11 +98,12 @@ export class LatencyRecorder {
     this.turn?.functions.push(name);
   }
 
-  functionEnd(id: string): void {
+  functionEnd(id: string, result?: unknown): void {
     const f = this.open.get(id);
     if (!f) return;
     this.open.delete(id);
     f.ms = this.now() - f.at;
+    if (arguments.length > 1) f.outcome = outcomeOf(result);
     if (this.turn) this.turn.functionMs += f.ms;
   }
 
