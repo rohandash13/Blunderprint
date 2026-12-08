@@ -102,6 +102,7 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
     player.current?.stop();
     pacing.current.begin(text);
     setNarrating(true);
+    recorder.current?.mark("inject");
     socket.current.injectAgentMessage(text);
   };
   const speakResult = (name: string, result: unknown) => {
@@ -326,6 +327,7 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
       player.current?.stop();
       pacing.current.begin(said);
       setNarrating(true);
+      recorder.current?.mark("inject");
       socket.current.injectAgentMessage(said);
     }
     bump();
@@ -425,6 +427,7 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
               statusRef.current === "live" &&
               (PACED_FUNCTIONS.has(f.name) || !!habitText) &&
               !(result && typeof result === "object" && "waitingForPlayer" in result);
+            recorder.current?.mark("respond", f.name);
             s.respond(
               f.id,
               f.name,
@@ -601,6 +604,7 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
   /** With voice on, button presses are said to the coach so it stays in charge of the conversation. */
   const say = (text: string) => {
     if (statusRef.current !== "live" || !socket.current) return false;
+    recorder.current?.mark("inject_user");
     socket.current.injectUserMessage(text);
     return true;
   };
@@ -669,6 +673,7 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
       const agent = await connection;
       if (sessionEpoch.current !== epoch) return false;
       sentMessages.current.push(message);
+      recorder.current?.mark("inject_user");
       agent.injectUserMessage(message);
       return true;
     } catch (err) {
@@ -811,6 +816,7 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
       addLine("coach", message);
       setCaption({ text: message, ply: null });
       if (sessionReady.current)
+        recorder.current?.mark("inject_user");
         socket.current?.injectUserMessage(
           "Clock event: Time is up. Do not reveal the answer. Offer reset_position to retry or untimed_practice to continue without time pressure.",
         );
