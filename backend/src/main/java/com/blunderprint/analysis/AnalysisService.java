@@ -5,6 +5,8 @@ import com.blunderprint.engine.Trace;
 import com.blunderprint.model.ModelClient;
 import com.blunderprint.model.ModelClient.MoveIn;
 import com.blunderprint.model.ModelClient.MoveOut;
+import com.blunderprint.store.JobQueueRepository;
+import com.blunderprint.worker.WorkSignal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -40,9 +42,14 @@ public class AnalysisService {
     private final EngineTracer tracer;
     private final double minPPlayed;
     private final java.time.Clock clock;
+    private final JobQueueRepository queue;
+    private final WorkSignal signal;
 
     public AnalysisService(JdbcTemplate jdbc, ModelClient model, EngineTracer tracer,
-                           @Value("${report.min-p-played}") double minPPlayed, java.time.Clock clock) {
+                           @Value("${report.min-p-played}") double minPPlayed, java.time.Clock clock,
+                           JobQueueRepository queue, WorkSignal signal) {
+        this.queue = queue;
+        this.signal = signal;
         this.clock = clock;
         this.jdbc = jdbc;
         this.model = model;
@@ -70,8 +77,14 @@ public class AnalysisService {
 
     @Scheduled(fixedDelay = 2000)
     public void tick() {
+        if (!signal.isActive()) return; // no run is active: stay off the database until the next enqueue
+        long seen = signal.generation();
         List<UUID> runs = jdbc.queryForList(
             "select id from analysis_run where status in ('RUNNING','SCORING') order by created_at", UUID.class);
+        if (runs.isEmpty() && !queue.hasOpenJobs()) {
+            signal.markIdle(seen);
+            return;
+        }
         for (UUID run : runs) {
             Progress p = progress(run);
             if (p.doneFens() + p.failedFens() < p.totalFens()) continue;
