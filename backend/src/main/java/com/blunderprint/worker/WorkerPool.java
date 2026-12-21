@@ -20,6 +20,9 @@ import org.springframework.stereotype.Component;
 public class WorkerPool {
     private static final Logger log = LoggerFactory.getLogger(WorkerPool.class);
 
+    private static final long MIN_BACKOFF_MS = 1_000;
+    private static final long MAX_BACKOFF_MS = 60_000;
+
     private final JobQueueRepository queue;
     private final EnginePool engines;
     private final int defaultCount;
@@ -101,7 +104,27 @@ public class WorkerPool {
         if (n > 0) log.warn("reaped {} stale jobs", n);
     }
 
+    /** Keeps the worker alive through database outages. Without this, one failed claim ended the thread and new
+     * analyses never finished until a restart. */
     private void loop(String workerId) {
+        long backoffMs = MIN_BACKOFF_MS;
+        while (running) {
+            try {
+                drain(workerId);
+                return;
+            } catch (RuntimeException e) {
+                log.warn("{} hit an error, retrying in {} ms: {}", workerId, backoffMs, e.toString());
+                try {
+                    Thread.sleep(backoffMs);
+                } catch (InterruptedException stop) {
+                    return;
+                }
+                backoffMs = Math.min(backoffMs * 2, MAX_BACKOFF_MS);
+            }
+        }
+    }
+
+    private void drain(String workerId) {
         try {
             while (running) {
                 long seen = signal.generation();
