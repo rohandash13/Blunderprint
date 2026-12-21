@@ -5,6 +5,8 @@ import com.blunderprint.engine.Trace;
 import com.blunderprint.model.ModelClient;
 import com.blunderprint.model.ModelClient.MoveIn;
 import com.blunderprint.model.ModelClient.MoveOut;
+import com.blunderprint.store.JobQueueRepository;
+import com.blunderprint.worker.WorkSignal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -40,9 +42,14 @@ public class AnalysisService {
     private final EngineTracer tracer;
     private final double minPPlayed;
     private final java.time.Clock clock;
+    private final JobQueueRepository queue;
+    private final WorkSignal signal;
 
     public AnalysisService(JdbcTemplate jdbc, ModelClient model, EngineTracer tracer,
-                           @Value("${report.min-p-played}") double minPPlayed, java.time.Clock clock) {
+                           @Value("${report.min-p-played}") double minPPlayed, java.time.Clock clock,
+                           JobQueueRepository queue, WorkSignal signal) {
+        this.queue = queue;
+        this.signal = signal;
         this.clock = clock;
         this.jdbc = jdbc;
         this.model = model;
@@ -68,13 +75,36 @@ public class AnalysisService {
             AnalysisGate.queuePosition(jdbc, runId, clock.instant()));
     }
 
+    /** Ticks in a row a run may be incomplete with nothing queued before it is failed. More than one, because an
+     * enqueue can commit between the two reads. */
+    private static final int MAX_STALLED_TICKS = 5;
+    private final ConcurrentHashMap<UUID, Integer> stalledTicks = new ConcurrentHashMap<>();
+
     @Scheduled(fixedDelay = 2000)
     public void tick() {
+        if (!signal.isActive()) return; // no run is active: stay off the database until the next enqueue
+        long seen = signal.generation();
+        boolean openJobs = queue.hasOpenJobs(); // read before the runs, so finished jobs are visible in progress()
         List<UUID> runs = jdbc.queryForList(
             "select id from analysis_run where status in ('RUNNING','SCORING') order by created_at", UUID.class);
+        if (runs.isEmpty() && !openJobs) {
+            signal.markIdle(seen);
+            return;
+        }
         for (UUID run : runs) {
             Progress p = progress(run);
-            if (p.doneFens() + p.failedFens() < p.totalFens()) continue;
+            if (p.doneFens() + p.failedFens() < p.totalFens()) {
+                if (openJobs) {
+                    stalledTicks.remove(run);
+                } else if (stalledTicks.merge(run, 1, Integer::sum) >= MAX_STALLED_TICKS) {
+                    // Nothing left can finish it. Left alone, it would keep the database awake forever.
+                    log.error("run {} is incomplete with no queued positions, marking FAILED", run);
+                    jdbc.update("update analysis_run set status = 'FAILED' where id = ?", run);
+                    stalledTicks.remove(run);
+                }
+                continue;
+            }
+            stalledTicks.remove(run);
             try {
                 jdbc.update("update analysis_run set status = 'SCORING' where id = ?", run);
                 score(run);
