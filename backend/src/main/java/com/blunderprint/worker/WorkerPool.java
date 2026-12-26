@@ -20,6 +20,9 @@ import org.springframework.stereotype.Component;
 public class WorkerPool {
     private static final Logger log = LoggerFactory.getLogger(WorkerPool.class);
 
+    private static final long MIN_BACKOFF_MS = 1_000;
+    private static final long MAX_BACKOFF_MS = 60_000;
+
     private final JobQueueRepository queue;
     private final EnginePool engines;
     private final int defaultCount;
@@ -27,6 +30,7 @@ public class WorkerPool {
     private final int reaperTimeoutSeconds;
     private final int maxAttempts;
     private final int batchSize;
+    private final WorkSignal signal;
     private final List<Thread> threads = new ArrayList<>();
     private volatile boolean running = false;
 
@@ -48,13 +52,14 @@ public class WorkerPool {
         jobsDone.reset();
     }
 
-    public WorkerPool(JobQueueRepository queue, EnginePool engines,
+    public WorkerPool(JobQueueRepository queue, EnginePool engines, WorkSignal signal,
                       @Value("${workers.count}") int defaultCount,
                       @Value("${workers.autostart}") boolean autostart,
                       @Value("${workers.reaper-timeout-seconds}") int reaperTimeoutSeconds,
                       @Value("${workers.max-attempts}") int maxAttempts,
                       @Value("${workers.batch-size:4}") int batchSize) {
         this.batchSize = batchSize;
+        this.signal = signal;
         this.queue = queue;
         this.engines = engines;
         this.defaultCount = defaultCount;
@@ -94,17 +99,40 @@ public class WorkerPool {
 
     @Scheduled(fixedDelay = 30_000)
     void reap() {
+        if (!signal.isActive()) return; // nothing is claimed while idle; stay off the database
         int n = queue.reapStale(reaperTimeoutSeconds, maxAttempts);
         if (n > 0) log.warn("reaped {} stale jobs", n);
     }
 
+    /** Keeps the worker alive through database outages. Without this, one failed claim ended the thread and new
+     * analyses never finished until a restart. */
     private void loop(String workerId) {
+        long backoffMs = MIN_BACKOFF_MS;
+        while (running) {
+            try {
+                drain(workerId);
+                return;
+            } catch (RuntimeException e) {
+                log.warn("{} hit an error, retrying in {} ms: {}", workerId, backoffMs, e.toString());
+                try {
+                    Thread.sleep(backoffMs);
+                } catch (InterruptedException stop) {
+                    return;
+                }
+                backoffMs = Math.min(backoffMs * 2, MAX_BACKOFF_MS);
+            }
+        }
+    }
+
+    private void drain(String workerId) {
         try {
             while (running) {
+                long seen = signal.generation();
                 long c0 = System.nanoTime();
                 List<Job> jobs = queue.claim(workerId, batchSize);
                 if (jobs.isEmpty()) {
-                    Thread.sleep(200);
+                    // Wait for an enqueue instead of polling: idle polling kept Neon awake around the clock.
+                    signal.awaitWork(seen);
                     continue;
                 }
                 claimNs.add(System.nanoTime() - c0);

@@ -9,6 +9,10 @@ spring:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/blunderprint}
     username: ${DB_USER:chess}
     password: ${DB_PASSWORD:chess}
+    hikari:
+      # Close idle connections so Neon can scale to zero between visitors (it bills while awake).
+      minimum-idle: 0
+      idle-timeout: 120000
   flyway:
     enabled: true
   config:
@@ -20,6 +24,8 @@ engine:
   depth: 12
 workers:
   count: ${WORKERS_COUNT:2}
+  # 0 = workers wait for an enqueue with no polling; >0 adds a safety poll (ms) while idle.
+  idle-poll-ms: ${WORKERS_IDLE_POLL_MS:0}
   autostart: true
   reaper-timeout-seconds: 120
   max-attempts: 3

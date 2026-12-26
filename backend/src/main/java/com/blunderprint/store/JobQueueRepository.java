@@ -1,6 +1,7 @@
 package com.blunderprint.store;
 
 import com.blunderprint.engine.EngineResult;
+import com.blunderprint.worker.WorkSignal;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -11,14 +12,18 @@ import org.springframework.transaction.support.TransactionTemplate;
 public class JobQueueRepository {
     private final JdbcTemplate jdbc;
     private final TransactionTemplate tx;
+    private final WorkSignal signal;
 
-    public JobQueueRepository(JdbcTemplate jdbc, TransactionTemplate tx) {
+    public JobQueueRepository(JdbcTemplate jdbc, TransactionTemplate tx, WorkSignal signal) {
         this.jdbc = jdbc;
         this.tx = tx;
+        this.signal = signal;
     }
 
+    /** Queues the run's uncached positions and wakes the workers and scoring tick (after commit). A run whose
+     * positions are all cached still needs the tick to score it, so the wake happens either way. */
     public int enqueueForRun(UUID runId) {
-        return jdbc.update("""
+        int n = jdbc.update("""
             insert into eval_job (fen_key, engine, depth)
             select distinct x.k, r.engine, r.depth
             from analysis_run r,
@@ -31,6 +36,14 @@ public class JobQueueRepository {
             do update set status = 'PENDING', attempts = 0, locked_by = null, locked_at = null
             where eval_job.status = 'FAILED'
             """, runId, runId, runId);
+        signal.wakeAfterCommit();
+        return n;
+    }
+
+    /** Whether any job is waiting or claimed; when none is and no run is active, the pollers can go quiet. */
+    public boolean hasOpenJobs() {
+        return Boolean.TRUE.equals(jdbc.queryForObject(
+            "select exists(select 1 from eval_job where status in ('PENDING','RUNNING'))", Boolean.class));
     }
 
     public List<Job> claim(String workerId, int limit) {
@@ -88,10 +101,12 @@ public class JobQueueRepository {
     }
 
     public int reapStale(int timeoutSeconds, int maxAttempts) {
-        return jdbc.update("""
+        int n = jdbc.update("""
             update eval_job set attempts = attempts + 1, locked_by = null, locked_at = null,
                 status = case when attempts + 1 >= ? then 'FAILED' else 'PENDING' end
             where status = 'RUNNING' and locked_at < now() - make_interval(secs => ?)
             """, maxAttempts, timeoutSeconds);
+        if (n > 0) signal.wake(); // reaped jobs are pending again
+        return n;
     }
 }
