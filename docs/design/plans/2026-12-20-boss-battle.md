@@ -40,7 +40,7 @@ other phase 2 tasks wait; the fight does not need them. S5a's "play from the tra
   one in the facts; checkmate is stated only on mate.
 
 **F4. `fight/fight.ts` reducer.**
-- Phases: `intro → aiming → resolving → hit | scratch | countered → aiming … → won | lost | ended`.
+- Phases: `intro → replay → aiming → resolving → hit | scratch | countered → aiming … → won | lost | ended`.
 - Tests: segments equal rounds for 1, 3 and 5; life lost only on counter; input ignored while resolving; reveal skips
   without damage; last life → lost; restart is clean; a late engine answer for an old round is dropped.
 
@@ -50,6 +50,8 @@ other phase 2 tasks wait; the fight does not need them. S5a's "play from the tra
 - Move the mockup's canvas code into `scene.ts` and `sprites.ts` with typed inputs: `{ dawn, hit, lunge, talking,
   dead }`. Self-host the font and its license.
 - `Fight.tsx` on `react-chessboard` with `customPieces`; remember the Classic pieces choice.
+- Entrance and blunder replay, as in the spec's "Opening". Tests: the replay ends on the original position; input during
+  the entrance skips it; the better move never appears; a missing engine reply shows only the recorded move.
 - Flow: add a `fight` step. Profile's main button becomes "Fight The Fog" when the top pattern has a boss, else
   "Drill this pattern" as today. Leaving returns to Profile.
 - Tests: typed, clicked and dragged moves all reach one `attack()`; an illegal move changes nothing; every state has a
@@ -75,14 +77,18 @@ other phase 2 tasks wait; the fight does not need them. S5a's "play from the tra
 **F8. Live check and demo.**
 - Two recorded fight sessions (about 3 minutes each, roughly $0.45 in total; confirm first). Pass: no double play, no
   double speech, no chess claim that did not come from code. Save them to `results/voice_sessions/`.
-- Rewrite `docs/demo-walkthrough.md` as the 60-second script: profile → boss speaks → "rook f6" is punished →
-  "queen g4" lands → final blow.
+- Rewrite `docs/demo-walkthrough.md` as the 60-second script: profile → entrance → the ghost
+  replays Rf6 → "rook g6" runs into Qg8 checkmate → "queen g4" lands → final blow.
 - Update `PRODUCT.md` and `DESIGN.md`, which still promise only the wallchart look and a traditional piece set.
 - The user rehearses with a real microphone. That is the last gate.
 
+**F9. Project run-down.**
+- After the build, write `docs/project-rundown.md` for interview prep: system design with a diagram, design decisions
+  and what was rejected, biggest challenges, and likely questions. Every number comes from a results file in the repo.
+
 ## Order
 
-F0 first. F1–F4 are independent of each other. F5 needs F2–F4, F6 needs F5, F7 needs F6, F8 last. If time runs short
+F0 first. F1–F4 are independent of each other. F5 needs F2–F4, F6 needs F5, F7 needs F6, then F8 and F9. If time runs short
 before interviews, PRs 1–3 already make a complete typed fight, and F7 is the first thing to cut.
 
 **After this:** the map and simplified Profile (own spec), then talking pieces.

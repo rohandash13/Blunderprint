@@ -1,7 +1,7 @@
 # Boss Battle: The Fog
 
 **Date:** 2026-12-20
-**Status:** Look approved by the user (mockup). This spec awaits review.
+**Status:** Look approved by the user (mockup). Entrance and blunder replay added 2026-12-25 at the user's request.
 **Mockup:** `docs/design/mockups/boss-battle.html`
 **Relates to:** `2026-12-03-sparring-and-product-design.md`. This moves ahead of its sparring and front-door phases.
 
@@ -21,6 +21,17 @@ typed play, sounds, win and loss, and a "Fight The Fog" button as the main actio
 
 **Out, each with its own spec later:** the map and simplified Profile, more bosses, talking pieces, saved progress, a
 free board. Existing drills stay as they are and are the fallback for patterns that have no boss.
+
+## Opening
+
+1. **Entrance**, about 4 seconds, once per fight: fog rolls in, the eyes open, the name lands on screen, the boss
+   speaks its first line. Any key, click or spoken word skips it.
+2. **Blunder replay** at the start of each round: a translucent ghost piece plays the recorded mistake, then the boss's
+   best reply, then the board returns to the position. In round 1 the boss says, for example, "Rook to f6. You played
+   this in your real game. Queen to g8, check. Let's see if you've learned." Later rounds use a shorter line.
+
+The replay shows why the old move failed and never shows the better move. The reply comes from the engine; if it isn't
+ready, only the recorded move is shown. With reduced motion, the entrance is a still frame and the replay is two arrows.
 
 ## Rules of the fight
 
@@ -102,7 +113,7 @@ As in the mockup: full-window pixel scene, board on the left, boss and dialogue 
   switch. It stays on `react-chessboard`, which already handles dragging and orientation.
 - **Rendering:** the mockup's own canvas code, about 15 frames a second at low resolution, paused when the tab is
   hidden. No game engine and no new dependency. All art is drawn in code, so there are no licenses to track except
-  the font (Pixelify Sans, OFL, self-hosted).
+  the font (Pixelify Sans, OFL, self-hosted). PixelLab is considered again for later bosses, the map and portraits.
 - **Short windows:** the boss's face stays visible at 1280×720. The mockup fails this today.
 - **Accessibility:** everything works by keyboard and typing; results are announced as text; reduced motion removes
   shake, flashes and particles and steps the scene slowly.
@@ -123,8 +134,8 @@ The fight has its own look. The rest of the app keeps the wallchart until the ma
 | `frontend/src/ui/Fight.tsx`, `fight.css` | the screen | `useFight`, scene |
 
 **Data:** the report returns at most 3 examples per pattern. `GET /players/{u}/report` gains `examples` (1 to 10,
-default 3). Evaluations use the existing `/engine/analyze`: one call for the round's position, made when the round
-opens, and one after the player's move. The sparring endpoint is not needed.
+default 3). Evaluations use the existing `/engine/analyze`: one for the round's position and one for the replay's
+reply, both fetched ahead of the round, and one after the player's move. The sparring endpoint is not needed.
 
 ## Risks
 
