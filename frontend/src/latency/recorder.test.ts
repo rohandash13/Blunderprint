@@ -115,6 +115,7 @@ describe("LatencyRecorder", () => {
   it("keeps agent lifecycle events and the app's own sends, for the second-pass probe", () => {
     const c = clock();
     const r = new LatencyRecorder("m", c.now);
+    r.record({ type: "UserStartedSpeaking" });
     r.record({ type: "ConversationText", role: "user", content: "go back" });
     c.advance(600);
     r.record({ type: "FunctionCallRequest", functions: [{ id: "a", name: "step_line" }] });
@@ -132,6 +133,7 @@ describe("LatencyRecorder", () => {
     r.record({ type: "AgentAudioDone" });
     r.record({ type: "History", content: "ignored" });
     expect(r.export().events).toEqual([
+      { t: 1000, type: "UserStartedSpeaking" },
       { t: 1600, type: "FunctionCallRequest" },
       { t: 1605, type: "respond", detail: "step_line" },
       { t: 1605, type: "inject" },

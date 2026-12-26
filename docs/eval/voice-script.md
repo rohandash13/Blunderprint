@@ -35,3 +35,16 @@ cd frontend && BLUNDERPRINT_API=https://blunderprint-api-as12.onrender.com npx v
 node scripts/replay_voice.mjs --think open_ai:gpt-4o-mini --run gpt-4o-mini-1
 python -m blunderprint_ml.voice_latency ../results/voice_sessions --out ../results/voice_latency.json \n  --script ../docs/eval/voice-script.json   # from ml/, PYTHONPATH=src
 ```
+
+## Sessions recorded before the typed-turn fix
+
+Deepgram announces a message sent with `InjectUserMessage` as `UserStartedSpeaking`. The app read that as an
+interruption and cancelled the one board action the message had just been granted, so board functions called for typed
+turns were refused. The script sends every turn as text, so it hit this on every board turn.
+
+- `results/voice_sessions/s0-probe-v2/gpt-4o-mini-v2-1.json` recorded outcomes: 24 of 27 function calls were refused.
+- Earlier sessions recorded no outcomes. In all of them `play_move` and `try_move` returned in 4 to 29 ms with no
+  engine request, which fits a refusal; after the fix, the same call took about 0.9 s.
+
+Treat the board-turn waits, and the model comparison built on them, as provisional until the script is rerun. Turns
+without a board function were not affected directly, though the conversation around them was.

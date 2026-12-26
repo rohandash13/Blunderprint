@@ -48,7 +48,14 @@ export interface AgentEventTiming {
 }
 
 /** Agent events worth timing; the rest (History, Welcome, ...) carry no timing signal. */
-const TIMED = new Set(["FunctionCallRequest", "AgentThinking", "AgentStartedSpeaking", "AgentAudioDone", "InjectionRefused"]);
+const TIMED = new Set([
+  "UserStartedSpeaking",
+  "FunctionCallRequest",
+  "AgentThinking",
+  "AgentStartedSpeaking",
+  "AgentAudioDone",
+  "InjectionRefused",
+]);
 /** Audio chunks closer together than this belong to one spoken burst. */
 const BURST_GAP_MS = 300;
 

@@ -354,6 +354,8 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
         const echo = role === "user" ? sentMessages.current.indexOf(String(e.content)) : -1;
         if (echo >= 0) {
           sentMessages.current.splice(echo, 1);
+          // Deepgram announces injected text with UserStartedSpeaking, which cancelled the turn sendMessage granted.
+          pacing.current.userTurn();
           break;
         }
         const content = role === "user" ? cleanUserLine(String(e.content), coach.current.drill?.exploreFen ?? null) : String(e.content);
