@@ -10,6 +10,7 @@ import { AgentSocket, type AgentEvent } from "../voice/agentSocket";
 import { Mic, Player } from "../voice/audio";
 import { cleanUserLine } from "../voice/transcript";
 import { LatencyRecorder } from "../latency/recorder";
+import { evalBoard, type EvalBoard } from "../latency/evalBoard";
 import type { Profile } from "../profile/types";
 import type { Example, Level, Report } from "../types";
 import { describeResult } from "./coachText";
@@ -102,6 +103,7 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
     player.current?.stop();
     pacing.current.begin(text);
     setNarrating(true);
+    recorder.current?.mark("inject");
     socket.current.injectAgentMessage(text);
   };
   const speakResult = (name: string, result: unknown) => {
@@ -326,6 +328,7 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
       player.current?.stop();
       pacing.current.begin(said);
       setNarrating(true);
+      recorder.current?.mark("inject");
       socket.current.injectAgentMessage(said);
     }
     bump();
@@ -351,6 +354,8 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
         const echo = role === "user" ? sentMessages.current.indexOf(String(e.content)) : -1;
         if (echo >= 0) {
           sentMessages.current.splice(echo, 1);
+          // Deepgram announces injected text with UserStartedSpeaking, which cancelled the turn sendMessage granted.
+          pacing.current.userTurn();
           break;
         }
         const content = role === "user" ? cleanUserLine(String(e.content), coach.current.drill?.exploreFen ?? null) : String(e.content);
@@ -416,7 +421,7 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
             if (!["get_profile", "get_report", "get_hint"].includes(f.name)) verifiedMove.current = null;
             result = await run(f.name, args, true);
           }
-          recorder.current?.functionEnd(f.id);
+          recorder.current?.functionEnd(f.id, result);
           if (!cancelled.current.has(f.id)) {
             const habitText = f.name === "get_report"
               ? habitSummary([...linesRef.current].reverse().find(line => line.role === "user")?.content ?? "", result)
@@ -425,6 +430,7 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
               statusRef.current === "live" &&
               (PACED_FUNCTIONS.has(f.name) || !!habitText) &&
               !(result && typeof result === "object" && "waitingForPlayer" in result);
+            recorder.current?.mark("respond", f.name);
             s.respond(
               f.id,
               f.name,
@@ -482,7 +488,11 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
       const { config, label } = configFromSearch(window.location.search, import.meta.env.DEV);
       recorder.current ??= new LatencyRecorder(`${config.thinkProvider}:${config.thinkModel}`, Date.now, label);
       // Labeled dev runs expose the recorder to scripts/replay_voice.mjs.
-      if (label) (window as unknown as { __bpRecorder?: LatencyRecorder }).__bpRecorder = recorder.current;
+      if (label) {
+        const w = window as unknown as { __bpRecorder?: LatencyRecorder; __bpBoard?: () => EvalBoard };
+        w.__bpRecorder = recorder.current;
+        w.__bpBoard = () => evalBoard(visibleFen.current, coach.current.drill);
+      }
       const s: AgentSocket = new AgentSocket(buildSettings(config, user, { history: prior, note, silent: true }), {
         onEvent: (event) => {
           if (socket.current === s) void onEventRef.current(event, s);
@@ -601,6 +611,7 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
   /** With voice on, button presses are said to the coach so it stays in charge of the conversation. */
   const say = (text: string) => {
     if (statusRef.current !== "live" || !socket.current) return false;
+    recorder.current?.mark("inject_user");
     socket.current.injectUserMessage(text);
     return true;
   };
@@ -669,6 +680,7 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
       const agent = await connection;
       if (sessionEpoch.current !== epoch) return false;
       sentMessages.current.push(message);
+      recorder.current?.mark("inject_user");
       agent.injectUserMessage(message);
       return true;
     } catch (err) {
@@ -811,6 +823,7 @@ export function useCoach(username: string, opts: CoachOptions = {}) {
       addLine("coach", message);
       setCaption({ text: message, ply: null });
       if (sessionReady.current)
+        recorder.current?.mark("inject_user");
         socket.current?.injectUserMessage(
           "Clock event: Time is up. Do not reveal the answer. Offer reset_position to retry or untimed_practice to continue without time pressure.",
         );

@@ -1,12 +1,12 @@
 {
-  "version": "script-v1",
+  "version": "script-v2",
   "player": "Knight_ofthelight73",
   "turns": [
     "What are my biggest weaknesses?",
     "Tell me more about the first one.",
     "Drill me.",
     "Give me a hint.",
-    "knight to f3",
+    "{played}",
     "Why is that wrong?",
     "Show me the reply.",
     "Let me try again.",
@@ -15,20 +15,20 @@
     "Why is that the best move?",
     "Next.",
     "Go back.",
-    "What if I play queen to h5 instead?",
+    "What if I play {alt} instead?",
     "Show me the reply.",
     "Reset the position.",
     "Make it harder.",
     "Drill me on something positional.",
     "What would a strong player think about here?",
-    "pawn to e4",
+    "{played}",
     "Why?",
     "Give me a hint.",
     "Show me the answer.",
     "What should I work on this week?",
     "Drill time trouble.",
     "Untimed practice please.",
-    "bishop takes f7",
+    "{played}",
     "Was that a good move?",
     "Show me a mistake from my games.",
     "Thanks, that's all for today."
@@ -47,17 +47,33 @@
     "5": [
       "play_move"
     ],
+    "6": [
+      "review_attempt"
+    ],
+    "7": [
+      "next_move"
+    ],
     "9": [
       "get_hint"
     ],
     "10": [
       "reveal_answer"
     ],
+    "11": [
+      "explain_line"
+    ],
+    "12": [
+      "next_move",
+      "step_line"
+    ],
     "13": [
       "step_line"
     ],
     "14": [
       "try_move"
+    ],
+    "15": [
+      "next_move"
     ],
     "16": [
       "reset_position"
@@ -70,6 +86,9 @@
     ],
     "20": [
       "play_move"
+    ],
+    "21": [
+      "review_attempt"
     ],
     "22": [
       "get_hint"
