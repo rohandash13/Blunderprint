@@ -89,6 +89,9 @@ public class ReportService {
         return difficulty.sqlLevel("a.difficulty_elo", "m.rating");
     }
 
+    public static final int DEFAULT_EXAMPLES = 3;
+    public static final int MAX_EXAMPLES = 10;
+
     /** One candidate move with its primary pattern, ready for filtering. */
     private record Cand(String tag, String level, Example example) {}
 
@@ -97,6 +100,11 @@ public class ReportService {
     }
 
     public Optional<Report> report(String username, List<String> levels) {
+        return report(username, levels, DEFAULT_EXAMPLES);
+    }
+
+    /** {@code maxExamples} caps the examples per pattern; the counts always cover every candidate. */
+    public Optional<Report> report(String username, List<String> levels, int maxExamples) {
         Optional<UUID> maybe = latestDoneRun(username);
         if (maybe.isEmpty()) return Optional.empty();
         UUID run = maybe.get();
@@ -140,7 +148,7 @@ public class ReportService {
             st[0] += 1;
             st[1] += c.example().cpl();
             List<Example> ex = examples.computeIfAbsent(c.tag(), t -> new ArrayList<>());
-            if (ex.size() < 3) ex.add(c.example());
+            if (ex.size() < maxExamples) ex.add(c.example());
         }
 
         List<PatternSummary> patterns = new ArrayList<>();

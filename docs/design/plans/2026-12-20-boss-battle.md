@@ -15,6 +15,8 @@ other phase 2 tasks wait; the fight does not need them. S5a's "play from the tra
 - Record `UserStartedSpeaking` in the recorder's timed events.
 - Tests (`voiceBoard.test.tsx`): send a message, emit `UserStartedSpeaking`, the echo, then `start_drill` → it runs.
   A second board call in the same turn is still refused. A real spoken turn behaves as before.
+- **Done in PR #17 (2026-12-28)**, except the rerun below, which moves to F8: F6 changes how spoken moves work, so
+  numbers taken before it would soon be out of date.
 - Then run the v2 script twice on gpt-4o-mini (about 5 minutes each, roughly $0.80 in total; confirm first). Pass: the
   gate passes and board functions are no longer refused.
 - Update `results/voice_latency.json`, `results/voice_probe.json` and the README latency row. State in
@@ -35,7 +37,7 @@ other phase 2 tasks wait; the fight does not need them. S5a's "play from the tra
   Qf5 scratches, and Rf6 and Rg6 are countered.
 
 **F3. `fight/reasons.ts`, `bosses.ts`, `lines.ts`.**
-- Tests: Qg4 → "guards the rook on e6"; Re7 → the rook leaves the attack; a move that does neither gets the neutral
+- Tests: Qg4 → "guards the rook on e6"; Re7 → the hanging rook is safe on e7; a move that does neither gets the neutral
   line; "you played this in the real game" appears only for the recorded move; every move named in a line equals the
   one in the facts; checkmate is stated only on mate.
 

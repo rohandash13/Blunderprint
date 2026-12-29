@@ -64,8 +64,8 @@ gpt-4o-mini invented "Rook h6, blocking your queen."
 
 - **Boss lines** are written by us and filled with verified facts, for example "Queen to g8, check. You played this in
   the real game, too." That last sentence appears only if the move equals the recorded mistake.
-- **Coach lines** on a hit give one checked reason: the move now defends an attacked piece that had no defender, or it
-  takes the attacked piece out of danger, or it is the engine's first choice. If none applies: "That keeps your
+- **Coach lines** on a hit give one checked reason: the move now guards a hanging piece, or it moves
+  a hanging piece to safety, or it is the engine's first choice. If none applies: "That keeps your
   position together."
 - **The model** only handles open questions ("why was that bad?"), using function results. It never plays or judges.
 

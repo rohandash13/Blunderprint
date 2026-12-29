@@ -60,8 +60,10 @@ export async function fetchPosition(username: string, gameId: string, ply: numbe
   return (await res.json()) as Example;
 }
 
-export async function fetchReport(username: string, levels: Level[]): Promise<Report | null> {
-  const res = await fetch(`${player(username)}/report?levels=${levels.join(",")}`);
+/** `examples` is how many positions to return per pattern (1 to 10; the server's default is 3). */
+export async function fetchReport(username: string, levels: Level[], examples?: number): Promise<Report | null> {
+  const count = examples === undefined ? "" : `&examples=${examples}`;
+  const res = await fetch(`${player(username)}/report?levels=${levels.join(",")}${count}`);
   if (res.status === 404) return null;
   if (!res.ok) throw await failure(res, "report request");
   return (await res.json()) as Report;

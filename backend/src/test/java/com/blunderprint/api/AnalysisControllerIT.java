@@ -52,4 +52,14 @@ class AnalysisControllerIT extends PostgresIT {
         mvc.perform(get("/players/alice/report").param("levels", "hard"))
             .andExpect(status().isBadRequest());
     }
+
+    @Test
+    void reportAcceptsOneToTenExamples() throws Exception {
+        for (String bad : new String[] {"0", "11", "x"}) {
+            mvc.perform(get("/players/alice/report").param("examples", bad)).andExpect(status().isBadRequest());
+        }
+        for (String ok : new String[] {"1", "10"}) {
+            mvc.perform(get("/players/no-such-player/report").param("examples", ok)).andExpect(status().isNotFound());
+        }
+    }
 }
