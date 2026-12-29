@@ -7,6 +7,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { resolveTurn } from "./eval_moves.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = Object.fromEntries(
@@ -121,6 +122,7 @@ const proc = spawn(chrome, [
   "--use-fake-device-for-media-stream",
   `--use-file-for-fake-audio-capture=${wav}`,
   "--autoplay-policy=no-user-gesture-required",
+  "--mute-audio", // replies still stream and play (timing is unchanged); they just are not heard
   "--window-size=1440,1000",
   "about:blank",
 ], { stdio: "ignore" });
@@ -162,7 +164,13 @@ try {
   await page.until(`window.__bpRecorder.lastActivity() > 0`, "coach introduction", 30000);
   await quiet();
 
-  for (const [i, text] of script.turns.entries()) {
+  const sentTurns = [];
+  for (const [i, raw] of script.turns.entries()) {
+    // Move placeholders ({played}, {best}, {alt}) become legal moves for the drill now on the board.
+    const board = raw.includes("{") ? await page.eval(`window.__bpBoard ? window.__bpBoard() : null`) : null;
+    if (raw.includes("{") && !board) throw new Error("the app exposes no window.__bpBoard (dev build with ?label= needed)");
+    const { text } = resolveTurn(raw, board ?? { fen: "", drill: null });
+    sentTurns.push(text);
     const sent = await page.eval(`(() => {
       const ask = [...document.querySelectorAll("button")].find(b => b.textContent.trim() === "Ask coach a question");
       const el = ${BOX};
@@ -181,6 +189,7 @@ try {
 
   const session = await page.eval(`window.__bpRecorder.export()`);
   session.script = script.version;
+  session.sentTurns = sentTurns;
   session.app = app;
   const outDir = args.out ? resolve(args.out) : join(root, "results/voice_sessions");
   mkdirSync(outDir, { recursive: true });

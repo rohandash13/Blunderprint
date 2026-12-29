@@ -111,4 +111,63 @@ describe("LatencyRecorder", () => {
     r.audio();
     expect(r.lastActivity()).toBe(1020);
   });
+
+  it("keeps agent lifecycle events and the app's own sends, for the second-pass probe", () => {
+    const c = clock();
+    const r = new LatencyRecorder("m", c.now);
+    r.record({ type: "UserStartedSpeaking" });
+    r.record({ type: "ConversationText", role: "user", content: "go back" });
+    c.advance(600);
+    r.record({ type: "FunctionCallRequest", functions: [{ id: "a", name: "step_line" }] });
+    c.advance(5);
+    r.mark("respond", "step_line");
+    r.mark("inject");
+    c.advance(550);
+    r.record({ type: "AgentThinking", content: "" });
+    r.record({ type: "AgentStartedSpeaking" });
+    c.advance(40);
+    r.audio();
+    c.advance(20);
+    r.audio(); // same burst: not a new start
+    r.record({ type: "InjectionRefused", message: "busy" });
+    r.record({ type: "AgentAudioDone" });
+    r.record({ type: "History", content: "ignored" });
+    expect(r.export().events).toEqual([
+      { t: 1000, type: "UserStartedSpeaking" },
+      { t: 1600, type: "FunctionCallRequest" },
+      { t: 1605, type: "respond", detail: "step_line" },
+      { t: 1605, type: "inject" },
+      { t: 2155, type: "AgentThinking" },
+      { t: 2155, type: "AgentStartedSpeaking" },
+      { t: 2195, type: "audio" },
+      { t: 2215, type: "InjectionRefused" },
+      { t: 2215, type: "AgentAudioDone" },
+    ]);
+  });
+
+  it("marks a new audio burst after a gap of 300 ms or more", () => {
+    const c = clock();
+    const r = new LatencyRecorder("m", c.now);
+    r.audio();
+    c.advance(299);
+    r.audio();
+    c.advance(300);
+    r.audio();
+    expect(r.export().events?.map((e) => e.t)).toEqual([1000, 1599]);
+  });
+
+  it("records how each function call ended: ok, refused by the pacing guard, illegal, or error", () => {
+    const r = new LatencyRecorder("m");
+    for (const [id, result] of [
+      ["a", { verdict: "best" }],
+      ["b", { waitingForPlayer: true, error: "No move was played." }],
+      ["c", { verdict: "illegal", reason: "x" }],
+      ["d", { error: "no drill in progress" }],
+      ["e", null],
+    ] as const) {
+      r.functionStart(id, "f");
+      r.functionEnd(id, result);
+    }
+    expect(r.export().functionCalls.map((f) => f.outcome)).toEqual(["ok", "refused", "illegal", "error", "ok"]);
+  });
 });

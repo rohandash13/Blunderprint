@@ -1,0 +1,729 @@
+{
+  "sessions": [
+    "gpt-4o-mini-probe-1.json",
+    "gpt-4o-mini-probe-2.json"
+  ],
+  "summary": {
+    "narrated": {
+      "n": 7,
+      "wait_ms": {
+        "p50": 797.0,
+        "p95": 983.7,
+        "n": 7
+      },
+      "to_request_ms": {
+        "p50": 671.0,
+        "p95": 882.5,
+        "n": 7
+      },
+      "respond_to_audio_ms": {
+        "p50": 112.0,
+        "p95": 132.4,
+        "n": 7
+      },
+      "inject_to_audio_ms": {
+        "p50": 112.0,
+        "p95": 132.4,
+        "n": 7
+      },
+      "thinking_after_respond_rate": 0.0,
+      "refused": 0
+    },
+    "plain_function": {
+      "n": 38,
+      "wait_ms": {
+        "p50": 1387.0,
+        "p95": 2739.4,
+        "n": 38
+      },
+      "to_request_ms": {
+        "p50": 656.0,
+        "p95": 1603.4,
+        "n": 38
+      },
+      "respond_to_audio_ms": {
+        "p50": 756.0,
+        "p95": 1288.1,
+        "n": 38
+      },
+      "inject_to_audio_ms": null,
+      "thinking_after_respond_rate": 0.0,
+      "refused": 0
+    },
+    "no_function": {
+      "n": 15,
+      "wait_ms": {
+        "p50": 780.0,
+        "p95": 1063.1,
+        "n": 7
+      },
+      "to_request_ms": null,
+      "respond_to_audio_ms": null,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond_rate": 0.0,
+      "refused": 0
+    }
+  },
+  "turns": [
+    {
+      "text": "What are my biggest weaknesses?",
+      "function": "get_report",
+      "narrated": true,
+      "wait_ms": 674,
+      "to_request_ms": 558,
+      "respond_to_audio_ms": 114,
+      "inject_to_audio_ms": 112,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Tell me more about the first one.",
+      "function": null,
+      "narrated": false,
+      "wait_ms": 780,
+      "to_request_ms": null,
+      "respond_to_audio_ms": null,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Drill me.",
+      "function": "start_drill",
+      "narrated": false,
+      "wait_ms": 1225,
+      "to_request_ms": 634,
+      "respond_to_audio_ms": 591,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Give me a hint.",
+      "function": "get_hint",
+      "narrated": false,
+      "wait_ms": 1277,
+      "to_request_ms": 503,
+      "respond_to_audio_ms": 774,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "knight to f3",
+      "function": "play_move",
+      "narrated": true,
+      "wait_ms": 797,
+      "to_request_ms": 671,
+      "respond_to_audio_ms": 112,
+      "inject_to_audio_ms": 112,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Why is that wrong?",
+      "function": "review_attempt",
+      "narrated": false,
+      "wait_ms": 1418,
+      "to_request_ms": 727,
+      "respond_to_audio_ms": 691,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Show me the reply.",
+      "function": "next_move",
+      "narrated": false,
+      "wait_ms": 1239,
+      "to_request_ms": 520,
+      "respond_to_audio_ms": 719,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Let me try again.",
+      "function": null,
+      "narrated": false,
+      "wait_ms": 480,
+      "to_request_ms": null,
+      "respond_to_audio_ms": null,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Give me another hint.",
+      "function": "get_hint",
+      "narrated": false,
+      "wait_ms": 1546,
+      "to_request_ms": 524,
+      "respond_to_audio_ms": 1022,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "I don't know, show me the answer.",
+      "function": "reveal_answer",
+      "narrated": false,
+      "wait_ms": 5333,
+      "to_request_ms": 1793,
+      "respond_to_audio_ms": 3540,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Why is that the best move?",
+      "function": "explain_line",
+      "narrated": false,
+      "wait_ms": 2166,
+      "to_request_ms": 942,
+      "respond_to_audio_ms": 1224,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Next.",
+      "function": "next_move",
+      "narrated": false,
+      "wait_ms": 1386,
+      "to_request_ms": 530,
+      "respond_to_audio_ms": 856,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Go back.",
+      "function": "step_line",
+      "narrated": false,
+      "wait_ms": 1355,
+      "to_request_ms": 619,
+      "respond_to_audio_ms": 736,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "What if I play queen to h5 instead?",
+      "function": "try_move",
+      "narrated": false,
+      "wait_ms": 1413,
+      "to_request_ms": 624,
+      "respond_to_audio_ms": 785,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Show me the reply.",
+      "function": "next_move",
+      "narrated": false,
+      "wait_ms": 1501,
+      "to_request_ms": 823,
+      "respond_to_audio_ms": 678,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Reset the position.",
+      "function": "reset_position",
+      "narrated": false,
+      "wait_ms": 1404,
+      "to_request_ms": 532,
+      "respond_to_audio_ms": 872,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Make it harder.",
+      "function": "set_levels",
+      "narrated": false,
+      "wait_ms": 1237,
+      "to_request_ms": 571,
+      "respond_to_audio_ms": 666,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Drill me on something positional.",
+      "function": "start_drill",
+      "narrated": false,
+      "wait_ms": 1558,
+      "to_request_ms": 756,
+      "respond_to_audio_ms": 802,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "What would a strong player think about here?",
+      "function": null,
+      "narrated": false,
+      "wait_ms": 1112,
+      "to_request_ms": null,
+      "respond_to_audio_ms": null,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "pawn to e4",
+      "function": "play_move",
+      "narrated": true,
+      "wait_ms": 775,
+      "to_request_ms": 637,
+      "respond_to_audio_ms": 133,
+      "inject_to_audio_ms": 133,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Why?",
+      "function": "review_attempt",
+      "narrated": false,
+      "wait_ms": 1459,
+      "to_request_ms": 664,
+      "respond_to_audio_ms": 795,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Give me a hint.",
+      "function": "get_hint",
+      "narrated": false,
+      "wait_ms": 1372,
+      "to_request_ms": 717,
+      "respond_to_audio_ms": 655,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Show me the answer.",
+      "function": "reveal_answer",
+      "narrated": false,
+      "wait_ms": 1328,
+      "to_request_ms": 590,
+      "respond_to_audio_ms": 738,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "What should I work on this week?",
+      "function": "get_profile",
+      "narrated": false,
+      "wait_ms": 1526,
+      "to_request_ms": 621,
+      "respond_to_audio_ms": 904,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Drill time trouble.",
+      "function": "start_drill",
+      "narrated": false,
+      "wait_ms": 1410,
+      "to_request_ms": 623,
+      "respond_to_audio_ms": 787,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Untimed practice please.",
+      "function": "untimed_practice",
+      "narrated": false,
+      "wait_ms": 1639,
+      "to_request_ms": 681,
+      "respond_to_audio_ms": 958,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "bishop takes f7",
+      "function": "play_move",
+      "narrated": true,
+      "wait_ms": 927,
+      "to_request_ms": 791,
+      "respond_to_audio_ms": 131,
+      "inject_to_audio_ms": 131,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Was that a good move?",
+      "function": "review_attempt",
+      "narrated": false,
+      "wait_ms": 1371,
+      "to_request_ms": 587,
+      "respond_to_audio_ms": 784,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Show me a mistake from my games.",
+      "function": "show_mistake",
+      "narrated": false,
+      "wait_ms": 1239,
+      "to_request_ms": 610,
+      "respond_to_audio_ms": 629,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Thanks, that's all for today.",
+      "function": null,
+      "narrated": false,
+      "wait_ms": 798,
+      "to_request_ms": null,
+      "respond_to_audio_ms": null,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "What are my biggest weaknesses?",
+      "function": "get_report",
+      "narrated": true,
+      "wait_ms": 677,
+      "to_request_ms": 579,
+      "respond_to_audio_ms": 98,
+      "inject_to_audio_ms": 96,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Tell me more about the first one.",
+      "function": null,
+      "narrated": false,
+      "wait_ms": 780,
+      "to_request_ms": null,
+      "respond_to_audio_ms": null,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Drill me.",
+      "function": "start_drill",
+      "narrated": false,
+      "wait_ms": 1256,
+      "to_request_ms": 560,
+      "respond_to_audio_ms": 695,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Give me a hint.",
+      "function": "get_hint",
+      "narrated": false,
+      "wait_ms": 1267,
+      "to_request_ms": 536,
+      "respond_to_audio_ms": 731,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "knight to f3",
+      "function": "play_move",
+      "narrated": true,
+      "wait_ms": 879,
+      "to_request_ms": 802,
+      "respond_to_audio_ms": 66,
+      "inject_to_audio_ms": 66,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Why is that wrong?",
+      "function": "review_attempt",
+      "narrated": false,
+      "wait_ms": 1253,
+      "to_request_ms": 534,
+      "respond_to_audio_ms": 719,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Show me the reply.",
+      "function": "next_move",
+      "narrated": false,
+      "wait_ms": 1996,
+      "to_request_ms": 718,
+      "respond_to_audio_ms": 1277,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Let me try again.",
+      "function": null,
+      "narrated": false,
+      "wait_ms": null,
+      "to_request_ms": null,
+      "respond_to_audio_ms": null,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Give me another hint.",
+      "function": "get_hint",
+      "narrated": false,
+      "wait_ms": 4589,
+      "to_request_ms": 3238,
+      "respond_to_audio_ms": 1351,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "I don't know, show me the answer.",
+      "function": "reveal_answer",
+      "narrated": false,
+      "wait_ms": 1583,
+      "to_request_ms": 687,
+      "respond_to_audio_ms": 896,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Why is that the best move?",
+      "function": "explain_line",
+      "narrated": false,
+      "wait_ms": 1543,
+      "to_request_ms": 725,
+      "respond_to_audio_ms": 818,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Next.",
+      "function": "reset_position",
+      "narrated": false,
+      "wait_ms": 1773,
+      "to_request_ms": 822,
+      "respond_to_audio_ms": 951,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Go back.",
+      "function": "step_line",
+      "narrated": false,
+      "wait_ms": 1285,
+      "to_request_ms": 690,
+      "respond_to_audio_ms": 595,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "What if I play queen to h5 instead?",
+      "function": null,
+      "narrated": false,
+      "wait_ms": null,
+      "to_request_ms": null,
+      "respond_to_audio_ms": null,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Show me the reply.",
+      "function": null,
+      "narrated": false,
+      "wait_ms": null,
+      "to_request_ms": null,
+      "respond_to_audio_ms": null,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Reset the position.",
+      "function": null,
+      "narrated": false,
+      "wait_ms": null,
+      "to_request_ms": null,
+      "respond_to_audio_ms": null,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Make it harder.",
+      "function": null,
+      "narrated": false,
+      "wait_ms": null,
+      "to_request_ms": null,
+      "respond_to_audio_ms": null,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Drill me on something positional.",
+      "function": null,
+      "narrated": false,
+      "wait_ms": null,
+      "to_request_ms": null,
+      "respond_to_audio_ms": null,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "What would a strong player think about here?",
+      "function": null,
+      "narrated": false,
+      "wait_ms": null,
+      "to_request_ms": null,
+      "respond_to_audio_ms": null,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "pawn to e4",
+      "function": null,
+      "narrated": false,
+      "wait_ms": null,
+      "to_request_ms": null,
+      "respond_to_audio_ms": null,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Why?",
+      "function": "try_move",
+      "narrated": false,
+      "wait_ms": 2413,
+      "to_request_ms": 1570,
+      "respond_to_audio_ms": 836,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Give me a hint.",
+      "function": "get_hint",
+      "narrated": false,
+      "wait_ms": 1388,
+      "to_request_ms": 753,
+      "respond_to_audio_ms": 635,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Show me the answer.",
+      "function": "reveal_answer",
+      "narrated": false,
+      "wait_ms": 1197,
+      "to_request_ms": 624,
+      "respond_to_audio_ms": 573,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "What should I work on this week?",
+      "function": "get_profile",
+      "narrated": false,
+      "wait_ms": 1300,
+      "to_request_ms": 664,
+      "respond_to_audio_ms": 636,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Drill time trouble.",
+      "function": "start_drill",
+      "narrated": false,
+      "wait_ms": 1314,
+      "to_request_ms": 672,
+      "respond_to_audio_ms": 642,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Untimed practice please.",
+      "function": "untimed_practice",
+      "narrated": false,
+      "wait_ms": 1351,
+      "to_request_ms": 648,
+      "respond_to_audio_ms": 702,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "bishop takes f7",
+      "function": "play_move",
+      "narrated": true,
+      "wait_ms": 1008,
+      "to_request_ms": 917,
+      "respond_to_audio_ms": 79,
+      "inject_to_audio_ms": 79,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Was that a good move?",
+      "function": null,
+      "narrated": false,
+      "wait_ms": 949,
+      "to_request_ms": null,
+      "respond_to_audio_ms": null,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Show me a mistake from my games.",
+      "function": "show_mistake",
+      "narrated": false,
+      "wait_ms": 1322,
+      "to_request_ms": 699,
+      "respond_to_audio_ms": 623,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    },
+    {
+      "text": "Thanks, that's all for today.",
+      "function": null,
+      "narrated": false,
+      "wait_ms": 545,
+      "to_request_ms": null,
+      "respond_to_audio_ms": null,
+      "inject_to_audio_ms": null,
+      "thinking_after_respond": false,
+      "refused": 0
+    }
+  ]
+}

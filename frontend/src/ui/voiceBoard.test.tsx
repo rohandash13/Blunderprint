@@ -518,3 +518,33 @@ it("accepts a spoken timed move as soon as its legal transcript arrives, before 
     profile.patterns = priorProfile;
   }
 });
+
+/** The order a live agent sends for InjectUserMessage: speech start, then the echo, then the model's call. */
+it("runs one board action for a typed message, although the agent announces it as speech", async () => {
+  await load();
+  fireEvent.click(screen.getByRole("button", { name: "Drill this pattern" }));
+  await screen.findByLabelText("Chessboard");
+  fireEvent.click(screen.getByRole("button", { name: "Start voice" }));
+  await screen.findByRole("button", { name: "Stop voice" });
+  fireEvent.click(screen.getByRole("button", { name: "Ask coach a question" }));
+  const typed = "Can I have a hint?";
+  fireEvent.change(screen.getByLabelText("Message your coach"), { target: { value: typed } });
+  fireEvent.click(screen.getByRole("button", { name: "Send" }));
+  await waitFor(() => expect(mocks.send).toHaveBeenCalledWith(typed));
+  await act(async () => {
+    mocks.callbacks?.onEvent({ type: "UserStartedSpeaking" });
+    mocks.callbacks?.onEvent({ type: "ConversationText", role: "user", content: typed });
+  });
+  const call = async (id: string) => {
+    await act(async () =>
+      mocks.callbacks?.onEvent({ type: "FunctionCallRequest", functions: [{ id, name: "get_hint", arguments: "{}", client_side: true }] }),
+    );
+    await waitFor(() => expect(mocks.respond.mock.calls.some((c) => c[0] === id)).toBe(true));
+    return JSON.parse(mocks.respond.mock.calls.find((c) => c[0] === id)![2]);
+  };
+  const first = await call("typed-hint");
+  expect(first.waitingForPlayer).toBeUndefined();
+  expect(first.appNarrated).toBe(true);
+  expect((await call("chained-hint")).waitingForPlayer).toBe(true);
+  expect(screen.getAllByText(typed)).toHaveLength(1);
+});
