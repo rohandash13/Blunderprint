@@ -46,6 +46,20 @@ export async function startAnalysis(username: string): Promise<StartAnalysisResp
   return (await res.json()) as StartAnalysisResponse;
 }
 
+/** The engine's best move and score for the side to move; null when it can't answer right now. */
+export async function analyzePosition(fen: string): Promise<{ bestUci: string | null; scoreCp: number } | null> {
+  try {
+    const res = await fetch("/engine/analyze", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fen }),
+    });
+    return res.ok ? ((await res.json()) as { bestUci: string | null; scoreCp: number }) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function fetchProgress(runId: string): Promise<AnalysisProgress> {
   const res = await fetch(`/analysis/${encodeURIComponent(runId)}`);
   if (!res.ok) throw await failure(res, "progress request");

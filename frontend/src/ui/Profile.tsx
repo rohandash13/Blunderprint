@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { bossFor } from "../fight/bosses";
 import { patternLabel } from "../coach/patternLabels";
 import { leaksBeside, profileInsights, recommendedPattern } from "../profile/profileInsights";
 import { profileSummaryParts } from "../profile/profileSummary";
@@ -18,12 +19,15 @@ interface Props {
   openingMark: string | null;
   markError: string | null;
   onDrill(tag: string): void;
+  onFight(tag: string): void;
+  /** The fight is loading its positions. */
+  summoning: boolean;
   onChangePlayer(): void;
 }
 
 const LEVEL_WORD: Record<Level, string> = { slip: "slips", tricky: "tricky", deep: "deep", unrated: "not yet rated" };
 
-export function Profile({ profile, report, levels, onLevels, onOpenMark, openingMark, markError, onDrill, onChangePlayer }: Props) {
+export function Profile({ profile, report, levels, onLevels, onOpenMark, openingMark, markError, onDrill, onFight, summoning, onChangePlayer }: Props) {
   const summary = useMemo(() => profileSummaryParts(profile), [profile]);
   const insights = useMemo(() => profileInsights(profile), [profile]);
   const start = useMemo(() => recommendedPattern(profile), [profile]);
@@ -36,6 +40,7 @@ export function Profile({ profile, report, levels, onLevels, onOpenMark, opening
   const range = dateRange(profile.analyzed.from, profile.analyzed.to);
   const { white, black } = profile.record;
 
+  const boss = start ? bossFor(start.tag) : null;
   const startLabel = start ? patternLabel(start.tag) : null;
   const drillable = start && report ? (report.patterns.find((p) => p.tag === start.tag)?.examples.length ?? 0) > 0 : false;
   const atLevels = start ? levels.reduce((n, l) => n + (start.levels[l] ?? 0), 0) : 0;
@@ -179,7 +184,12 @@ export function Profile({ profile, report, levels, onLevels, onOpenMark, opening
                 <dd className="num">{formatDate(start.lastSeen)}</dd>
               </div>
             </dl>
-            <button type="button" className="btn btn-primary btn-block" disabled={!drillable} onClick={() => onDrill(start.tag)}>
+            {boss && (
+              <button type="button" className="btn btn-primary btn-block" disabled={!drillable || summoning} onClick={() => onFight(start.tag)}>
+                {summoning ? `Summoning ${boss.name}…` : `Fight ${boss.name}`}
+              </button>
+            )}
+            <button type="button" className={`btn btn-block${boss ? "" : " btn-primary"}`} disabled={!drillable} onClick={() => onDrill(start.tag)}>
               Drill this pattern
             </button>
             {!drillable && (

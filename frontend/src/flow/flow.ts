@@ -1,6 +1,6 @@
 import type { PlayerStatus } from "../profile/types";
 
-export type Step = "landing" | "analyzing" | "profile" | "focus" | "drill";
+export type Step = "landing" | "analyzing" | "profile" | "focus" | "drill" | "fight";
 
 export interface FlowState {
   step: Step;
@@ -21,6 +21,7 @@ export type FlowAction =
   | { type: "goto"; step: Step }
   | { type: "chooseFocus"; tag: string }
   | { type: "openPosition" }
+  | { type: "fight" }
   | { type: "restart" };
 
 const LOCKED = { profile: false, focus: false, drill: false };
@@ -65,6 +66,8 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
     case "openPosition":
       if (!state.unlocked.profile) return state;
       return { ...state, step: "drill", unlocked: { ...state.unlocked, drill: true } };
+    case "fight": // entered from the profile and left back to it; never a rail target
+      return state.unlocked.profile ? { ...state, step: "fight" } : state;
     case "restart":
       return initialFlow;
   }

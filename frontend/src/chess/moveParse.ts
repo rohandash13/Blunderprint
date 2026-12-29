@@ -1,6 +1,6 @@
 import { Chess, type Move, type PieceSymbol } from "chess.js";
 
-const PIECE_WORDS: Record<string, PieceSymbol> = {
+export const PIECE_WORDS: Record<string, PieceSymbol> = {
   king: "k", queen: "q", rook: "r", bishop: "b", knight: "n", night: "n", pawn: "p",
   // Single-letter prefixes. "b" is deliberately absent: it is also a file ("b knight d2").
   n: "n", r: "r", q: "q", k: "k",

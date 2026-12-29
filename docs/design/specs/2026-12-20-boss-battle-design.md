@@ -24,7 +24,7 @@ free board. Existing drills stay as they are and are the fallback for patterns t
 
 ## Opening
 
-1. **Entrance**, about 4 seconds, once per fight: fog rolls in, the eyes open, the name lands on screen, the boss
+1. **Entrance**, once per fight, with the start button there from the first moment: fog rolls in, the eyes open, the name lands on screen, the boss
    speaks its first line. Any key, click or spoken word skips it.
 2. **Blunder replay** at the start of each round: a translucent ghost piece plays the recorded mistake, then the boss's
    best reply, then the board returns to the position. In round 1 the boss says, for example, "Rook to f6. You played
@@ -113,7 +113,7 @@ As in the mockup: full-window pixel scene, board on the left, boss and dialogue 
   switch. It stays on `react-chessboard`, which already handles dragging and orientation.
 - **Rendering:** the mockup's own canvas code, about 15 frames a second at low resolution, paused when the tab is
   hidden. No game engine and no new dependency. All art is drawn in code, so there are no licenses to track except
-  the font (Pixelify Sans, OFL, self-hosted). PixelLab is considered again for later bosses, the map and portraits.
+  the fonts (Pixelify Sans for the title, Jersey 10 for text; both OFL, self-hosted). PixelLab is considered again for later bosses, the map and portraits.
 - **Short windows:** the boss's face stays visible at 1280×720. The mockup fails this today.
 - **Accessibility:** everything works by keyboard and typing; results are announced as text; reduced motion removes
   shake, flashes and particles and steps the scene slowly.

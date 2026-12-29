@@ -2,6 +2,8 @@
 export interface Boss {
   tag: string;
   name: string;
+  /** Singular; "Made of 107 quiet mistakes from your own games". */
+  madeOf: string;
   /** Deepgram voice. */
   voice: string;
   lines: {
@@ -19,6 +21,7 @@ export const BOSSES: Record<string, Boss> = {
   positional: {
     tag: "positional",
     name: "The Fog",
+    madeOf: "quiet mistake",
     voice: "aura-2-zeus-en",
     lines: {
       entrance: "I am The Fog. I live in the quiet moves, where nothing seems to be happening.",
