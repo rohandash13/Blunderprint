@@ -53,14 +53,19 @@ public class AnalysisController {
     }
 
     @GetMapping("/players/{username}/report")
-    public ResponseEntity<?> report(@PathVariable String username, @RequestParam(required = false) String levels) {
+    public ResponseEntity<?> report(@PathVariable String username, @RequestParam(required = false) String levels,
+                                    @RequestParam(defaultValue = "" + ReportService.DEFAULT_EXAMPLES) int examples) {
+        if (examples < 1 || examples > ReportService.MAX_EXAMPLES) {
+            return ResponseEntity.badRequest()
+                .body(Map.of("error", "examples must be between 1 and " + ReportService.MAX_EXAMPLES));
+        }
         List<String> parsed;
         try {
             parsed = com.blunderprint.report.Difficulty.parse(levels);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         }
-        return reports.report(username, parsed).<ResponseEntity<?>>map(ResponseEntity::ok)
+        return reports.report(username, parsed, examples).<ResponseEntity<?>>map(ResponseEntity::ok)
             .orElse(ResponseEntity.notFound().build());
     }
 

@@ -1,0 +1,419 @@
+/* The boss fight has its own look; nothing here applies outside .fight. */
+@font-face {
+  font-family: "Pixelify Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/pixelify-sans-latin-wght-normal.woff2") format("woff2");
+}
+
+/* Text uses this one: in Pixelify Sans "c5" reads as "cS", which won't do for naming squares. */
+@font-face {
+  font-family: "Jersey 10";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/jersey-10-latin-400-normal.woff2") format("woff2");
+}
+
+.fight {
+  --night: #231c33;
+  --bone: #f6ecd6;
+  --bone-shade: #d9c8a6;
+  --amber: #ffb63d;
+  --rose: #e2475b;
+  --edge: 0 -4px 0 0 var(--night), 0 4px 0 0 var(--night), -4px 0 0 0 var(--night), 4px 0 0 0 var(--night);
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background: #4a4464;
+  color: var(--bone);
+  font: 400 23px/1.2 "Jersey 10", ui-monospace, monospace;
+  font-synthesis: none;
+  letter-spacing: 0.01em;
+}
+.fight-scene,
+.fight-effects {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  image-rendering: pixelated;
+}
+.fight-effects {
+  z-index: 5;
+  pointer-events: none;
+}
+.fight button,
+.fight input {
+  color: inherit;
+  font: inherit;
+}
+.fight button {
+  cursor: pointer;
+}
+.fight :focus-visible {
+  outline: 4px solid var(--amber);
+  outline-offset: 4px;
+}
+.fight-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.fight-game {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  gap: 0 48px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px 40px;
+}
+.fight-frame {
+  box-shadow: var(--edge);
+}
+.fight-board {
+  position: relative;
+  width: max-content;
+  margin: 4px;
+}
+.fight-ghost {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  opacity: 0.75;
+  transform: var(--to);
+  animation: fight-ghost 0.7s 0.15s steps(9) backwards;
+  filter: drop-shadow(0 0 6px var(--rose));
+  pointer-events: none;
+}
+@keyframes fight-ghost {
+  from { transform: var(--from); }
+}
+
+.fight-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 4px 10px;
+}
+.fight-hearts {
+  display: flex;
+  gap: 6px;
+}
+.fight-turn {
+  margin: 0;
+  padding: 2px 10px;
+  background: var(--night);
+  font-size: 21px;
+}
+.fight-form {
+  display: flex;
+  gap: 8px;
+}
+.fight-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  margin: 4px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--bone);
+  box-shadow: var(--edge);
+  color: var(--night);
+}
+.fight-form input::placeholder {
+  color: #6b5f78;
+  opacity: 1;
+}
+
+.fight .fight-btn {
+  min-height: 44px;
+  margin: 4px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 0;
+  background: var(--bone);
+  box-shadow: var(--edge), inset 0 -4px 0 0 var(--bone-shade);
+  color: var(--night);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.fight .fight-btn:hover {
+  background: #fff;
+}
+.fight .fight-btn:active {
+  transform: translateY(3px);
+}
+.fight .fight-btn.is-go {
+  background: var(--amber);
+  box-shadow: var(--edge), inset 0 -4px 0 0 #d9862b;
+}
+.fight .fight-btn.is-go:hover {
+  background: #ffc766;
+}
+.fight .fight-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.fight-right {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.fight h1 {
+  margin: 0;
+  color: var(--bone);
+  font: 700 64px/1 "Pixelify Sans", ui-monospace, monospace;
+  letter-spacing: 0;
+  text-shadow: 0 5px 0 var(--night);
+}
+.fight-sub {
+  margin: 8px 0 0;
+  font-size: 26px;
+  text-shadow: 0 2px 0 var(--night), 0 0 6px var(--night);
+}
+.fight-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: flex-end;
+  gap: 0 18px;
+  margin-bottom: 10px;
+  padding: 0 12px;
+  background: var(--night);
+  font-size: 20px;
+}
+.fight-options button {
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fight-options button[aria-pressed="true"] {
+  color: var(--amber);
+}
+.fight-options button[aria-pressed="true"]::after {
+  content: ": on";
+}
+.fight-health {
+  display: flex;
+  gap: 6px;
+  max-width: 480px;
+  margin: 14px 4px 0;
+  padding: 6px;
+  background: var(--night);
+}
+.fight-health i {
+  flex: 1;
+  height: 18px;
+  background: var(--rose);
+  box-shadow: inset 0 5px 0 #ff8b8b, inset 0 -5px 0 #ab2945;
+}
+.fight-health i.is-off {
+  background: #4a3f5e;
+  box-shadow: none;
+  animation: fight-pop 0.5s steps(4);
+}
+@keyframes fight-pop {
+  0%, 50% { background: #fff; }
+}
+.fight-space {
+  flex: 1;
+  min-height: 110px;
+  margin: 10px 0;
+}
+.fight-heard {
+  align-self: flex-end;
+  margin: 0 8px 14px;
+  padding: 6px 14px;
+  background: var(--bone);
+  color: var(--night);
+  font-size: 25px;
+}
+.fight-talk {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 660px;
+  min-height: 188px;
+  margin: 4px;
+  padding: 16px 20px;
+  background: var(--night);
+  box-shadow: 0 -4px 0 0 var(--bone), 0 4px 0 0 var(--bone), -4px 0 0 0 var(--bone), 4px 0 0 0 var(--bone);
+}
+.fight-lines {
+  display: grid;
+  gap: 8px;
+  font-size: 27px;
+  line-height: 1.12;
+}
+.fight-lines p {
+  margin: 0;
+}
+.fight-lines b {
+  display: block;
+  color: var(--amber);
+  font-size: 22px;
+  font-weight: 400;
+}
+.fight-lines .is-coach b {
+  color: #9fd6ae;
+}
+/* Holds the space, so text doesn't reflow while it types. */
+.fight-lines .is-rest {
+  visibility: hidden;
+}
+.fight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+/* Entrance: out of the dark, the name lands, then the boss speaks. */
+.fight.is-intro .fight-game {
+  grid-template-columns: minmax(0, 1fr);
+}
+.fight.is-intro .fight-right {
+  align-items: center;
+  min-height: calc(100vh - 40px);
+  min-height: calc(100dvh - 40px);
+  text-align: center;
+}
+.fight.is-intro h1 {
+  font-size: clamp(64px, 11vw, 150px);
+  animation: fight-slam 0.45s 1.5s steps(5) backwards;
+}
+.fight.is-intro .fight-sub {
+  animation: fight-appear 0.4s 2.1s steps(4) backwards;
+}
+.fight.is-intro .fight-talk {
+  width: min(660px, calc(100% - 8px));
+  min-height: 0;
+  text-align: left;
+}
+.fight.is-intro .fight-actions {
+  justify-content: center;
+  margin-top: 4px;
+}
+.fight.is-intro::after {
+  content: "";
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  background: #0d0916;
+  opacity: 0;
+  animation: fight-wake 1.6s steps(8);
+  pointer-events: none;
+}
+@keyframes fight-slam {
+  from { transform: scale(3); opacity: 0; }
+}
+@keyframes fight-appear {
+  from { opacity: 0; }
+}
+@keyframes fight-wake {
+  from { opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .fight-game {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    justify-items: center;
+    padding: 8px 8px 20px;
+  }
+  .fight-right {
+    order: -1;
+    width: 100%;
+    max-width: 568px;
+    margin-bottom: 12px;
+  }
+  .fight h1 {
+    font-size: 38px;
+  }
+  .fight-sub {
+    margin-top: 2px;
+    font-size: 20px;
+  }
+  .fight:not(.is-intro) .fight-sub {
+    display: none; /* the entrance has said it; the board needs the room */
+  }
+  .fight-options {
+    margin-bottom: 4px;
+    font-size: 19px;
+  }
+  .fight-options button {
+    min-height: 34px;
+  }
+  .fight-health {
+    margin-top: 8px;
+  }
+  .fight-health i {
+    height: 10px;
+  }
+  .fight-space {
+    flex: none;
+    height: 88px;
+    min-height: 0;
+    margin: 4px 0;
+  }
+  .is-intro .fight-space {
+    flex: 1;
+    height: auto;
+  }
+  .fight-heard {
+    margin: -44px 4px 10px;
+    font-size: 21px;
+  }
+  .fight-talk {
+    min-height: 134px;
+    padding: 10px 12px;
+  }
+  .fight-lines {
+    font-size: 22px;
+  }
+  .fight-lines b {
+    font-size: 19px;
+  }
+  .fight-hud {
+    margin: 10px 4px 6px;
+  }
+  .fight-turn {
+    white-space: nowrap;
+    padding: 2px 8px;
+    font-size: 18px;
+  }
+  .fight-form {
+    gap: 2px;
+  }
+  .fight-form input {
+    padding: 8px 10px;
+    font-size: 20px; /* under 16 px makes iOS zoom in */
+  }
+  .fight-form .fight-btn {
+    padding: 8px 9px;
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fight *,
+  .fight::after {
+    animation: none !important;
+  }
+}

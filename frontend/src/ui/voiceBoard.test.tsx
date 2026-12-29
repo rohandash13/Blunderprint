@@ -61,6 +61,7 @@ vi.mock("../api", () => ({
   fetchStatus: async () => ({ status: "DONE", runId: "r", queuePosition: 0 }),
   fetchProfile: async () => profile,
   fetchReport: async () => report,
+  analyzePosition: async () => null,
   fetchPosition: async () => null,
 }));
 
@@ -547,4 +548,18 @@ it("runs one board action for a typed message, although the agent announces it a
   expect(first.appNarrated).toBe(true);
   expect((await call("chained-hint")).waitingForPlayer).toBe(true);
   expect(screen.getAllByText(typed)).toHaveLength(1);
+});
+
+it("fights the boss of the top pattern from the profile, with voice stopped, and comes back", async () => {
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+  await load();
+  fireEvent.click(screen.getByRole("button", { name: "Start voice" }));
+  await screen.findByRole("button", { name: "Stop voice" });
+  fireEvent.click(screen.getByRole("button", { name: "Fight The Fog" }));
+  await screen.findByRole("button", { name: "Face The Fog" });
+  expect(screen.queryByRole("navigation", { name: "Steps" })).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Leave" }));
+  await screen.findByRole("heading", { name: "alice" });
+  expect(screen.getByRole("button", { name: "Drill this pattern" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Start voice" })).toBeTruthy();
 });

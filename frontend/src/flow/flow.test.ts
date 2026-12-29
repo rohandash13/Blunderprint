@@ -13,6 +13,14 @@ describe("flow reducer", () => {
     expect(canGo(initialFlow, "profile")).toBe(false);
   });
 
+  it("enters a fight only from a loaded player, and leaves it to the profile", () => {
+    expect(run([{ type: "fight" }]).step).toBe("landing");
+    const s = run([{ type: "fight" }], profile());
+    expect(s.step).toBe("fight");
+    expect(canGo(s, "fight")).toBe(false);
+    expect(run([{ type: "goto", step: "profile" }], s).step).toBe("profile");
+  });
+
   it("landing -> analyzing -> profile -> focus -> drill", () => {
     let s = run([{ type: "submit", username: " Alice " }]);
     expect(s).toMatchObject({ step: "analyzing", username: "Alice", runId: null, error: null });

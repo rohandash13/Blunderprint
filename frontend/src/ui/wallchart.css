@@ -1177,6 +1177,10 @@ input {
   min-height: calc(var(--cell) * 2);
 }
 
+.start-card .btn-block + .btn-block {
+  margin-top: var(--s2);
+}
+
 .start-card .form-note {
   margin-top: var(--s2);
   line-height: 20px;

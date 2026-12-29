@@ -155,6 +155,18 @@ class ReportServiceIT extends PostgresIT {
     }
 
     @Test
+    void returnsAsManyExamplesAsAskedThreeByDefault() {
+        UUID run = UUID.randomUUID();
+        seed(run, "DONE");
+        for (int i = 0; i < 6; i++) move(run, 2 * i, 300, 0.4, "{missed_tactic}", 0.20 + i * 0.01, false, 1500);
+        var def = reports.report("alice", Difficulty.ALL).orElseThrow().patterns().get(0);
+        assertEquals(3, def.examples().size());
+        var five = reports.report("alice", Difficulty.ALL, 5).orElseThrow().patterns().get(0);
+        assertEquals(List.of(10, 8, 6, 4, 2), five.examples().stream().map(ReportService.Example::ply).toList());
+        assertEquals(6, five.count());
+    }
+
+    @Test
     void usesLatestDoneRunOnly() {
         UUID done = UUID.randomUUID();
         seed(done, "DONE");

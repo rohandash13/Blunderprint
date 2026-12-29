@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
-import { fetchPosition, fetchProfile } from "./api";
+import { analyzePosition, fetchPosition, fetchProfile, fetchReport } from "./api";
+import { bossFor, type Boss } from "./fight/bosses";
 import { flowReducer, initialFlow, type Step } from "./flow/flow";
 import type { GridGame, GridMark, Profile as ProfileData } from "./profile/types";
+import type { Example } from "./types";
 import { Analyzing } from "./ui/Analyzing";
 import { Drill } from "./ui/Drill";
+import { Fight } from "./ui/Fight";
 import { Focus } from "./ui/Focus";
 import { Landing } from "./ui/Landing";
 import { Profile } from "./ui/Profile";
@@ -12,6 +15,8 @@ import { useAnalysis, messageFor } from "./ui/useAnalysis";
 import { useCoach } from "./ui/useCoach";
 import { Conversation } from "./ui/Conversation";
 
+const FIGHT_ROUNDS = 5;
+
 export default function App() {
   const [flow, dispatch] = useReducer(flowReducer, initialFlow);
   const [profile, setProfile] = useState<ProfileData | null>(null);
@@ -19,6 +24,8 @@ export default function App() {
   const [opening, setOpening] = useState<string | null>(null);
   const [markError, setMarkError] = useState<string | null>(null);
   const [lastName, setLastName] = useState("");
+  const [fight, setFight] = useState<{ boss: Boss; examples: Example[]; count: number } | null>(null);
+  const [summoning, setSummoning] = useState(false);
   const [conversationOpen, setConversationOpen] = useState(false);
   const username = flow.unlocked.profile ? (flow.username ?? "") : "";
 
@@ -84,6 +91,23 @@ export default function App() {
     await coach.actions.startDrill(tag);
   };
 
+  const startFight = async (tag: string) => {
+    const boss = bossFor(tag);
+    if (!boss || summoning) return;
+    const u = username;
+    setSummoning(true);
+    // The loaded report has three positions per pattern; a full fight wants five, but three will do.
+    const fuller = await fetchReport(u, coach.levels, FIGHT_ROUNDS).catch(() => null);
+    setSummoning(false);
+    if (!isCurrent(u)) return;
+    const examples = (fuller ?? coach.report)?.patterns.find((p) => p.tag === tag)?.examples ?? [];
+    if (!examples.length) return;
+    setConversationOpen(false);
+    coach.actions.stopVoice(); // the coach's session belongs to drills
+    setFight({ boss, examples, count: profile?.patterns.find((p) => p.tag === tag)?.count ?? examples.length });
+    dispatch({ type: "fight" });
+  };
+
   const show = async (tag: string) => {
     await coach.actions.showMistake(tag);
   };
@@ -111,6 +135,10 @@ export default function App() {
     await coach.actions.changeLevels(lv);
     if (tag) await coach.actions.startDrill(tag); // stay on the pattern at the new difficulty
   };
+
+  if (flow.step === "fight" && fight) {
+    return <Fight {...fight} analyze={analyzePosition} onLeave={() => go("profile")} />;
+  }
 
   let body: JSX.Element;
   if (flow.step === "landing") {
@@ -151,6 +179,8 @@ export default function App() {
         openingMark={opening}
         markError={markError}
         onDrill={(t) => void drillTag(t)}
+        onFight={(t) => void startFight(t)}
+        summoning={summoning}
         onChangePlayer={restart}
       />
     );

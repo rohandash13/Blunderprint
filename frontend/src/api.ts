@@ -46,6 +46,20 @@ export async function startAnalysis(username: string): Promise<StartAnalysisResp
   return (await res.json()) as StartAnalysisResponse;
 }
 
+/** The engine's best move and score for the side to move; null when it can't answer right now. */
+export async function analyzePosition(fen: string): Promise<{ bestUci: string | null; scoreCp: number } | null> {
+  try {
+    const res = await fetch("/engine/analyze", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fen }),
+    });
+    return res.ok ? ((await res.json()) as { bestUci: string | null; scoreCp: number }) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function fetchProgress(runId: string): Promise<AnalysisProgress> {
   const res = await fetch(`/analysis/${encodeURIComponent(runId)}`);
   if (!res.ok) throw await failure(res, "progress request");
@@ -60,8 +74,10 @@ export async function fetchPosition(username: string, gameId: string, ply: numbe
   return (await res.json()) as Example;
 }
 
-export async function fetchReport(username: string, levels: Level[]): Promise<Report | null> {
-  const res = await fetch(`${player(username)}/report?levels=${levels.join(",")}`);
+/** `examples` is how many positions to return per pattern (1 to 10; the server's default is 3). */
+export async function fetchReport(username: string, levels: Level[], examples?: number): Promise<Report | null> {
+  const count = examples === undefined ? "" : `&examples=${examples}`;
+  const res = await fetch(`${player(username)}/report?levels=${levels.join(",")}${count}`);
   if (res.status === 404) return null;
   if (!res.ok) throw await failure(res, "report request");
   return (await res.json()) as Report;

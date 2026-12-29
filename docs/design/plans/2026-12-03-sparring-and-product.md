@@ -84,6 +84,8 @@ the README is updated, and all suites are green.
 
 ## Phase 2: Sparring (`feat/sparring`)
 
+> **2026-12-20:** the boss battle (`2026-12-20-boss-battle.md`) now comes first. S0 finishes there as F0.
+
 Phase 2 also carries the latency work phase 1 pointed to (S0, S5a, S5b, S10). Each of those changes is measured on
 the eval script before and after, with the gate passing, and is kept only if it lowers the wait.
 

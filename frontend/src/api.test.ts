@@ -53,5 +53,7 @@ describe("api", () => {
     const g = mockFetch(200, { username: "alice" });
     await fetchReport("alice", ["tricky", "deep"]);
     expect(g).toHaveBeenCalledWith("/players/alice/report?levels=tricky,deep");
+    await fetchReport("alice", ["deep"], 5);
+    expect(g).toHaveBeenLastCalledWith("/players/alice/report?levels=deep&examples=5");
   });
 });
